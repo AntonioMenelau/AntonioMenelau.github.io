@@ -1,756 +1,438 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio - Antonio Menelau | Full Stack Developer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fontes do Google -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Ícones -->
-    <script src="https://unpkg.com/@heroicons/v2.0.18/24/outline/index.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            scroll-behavior: smooth;
-        }
-        .gradient-text {
-            background: linear-gradient(90deg, #3b82f6, #2563eb);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .skill-card:hover {
-            transform: translateY(-5px);
-        }
-        .project-card:hover img {
-            transform: scale(1.05);
-        }
-        .project-card img {
-            transition: transform 0.5s ease;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antonio Menelau · Desenvolvedor de Sistemas</title>
+<meta name="description" content="Portfólio de Antonio Menelau — Analista e Desenvolvedor de Sistemas. Python, SQL, Java, PHP, automação de processos e sistemas de gestão.">
+<meta property="og:title" content="Antonio Menelau · Desenvolvedor de Sistemas">
+<meta property="og:description" content="Sistemas de gestão, automações e aplicações web. Python · SQL · Java · PHP · Git.">
+<meta property="og:image" content="assets/foto.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230e2b25'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23a8d84e'>AM</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#081a16; --bg2:#0e2b25; --card:#11332c; --line:rgba(168,216,78,.16);
+  --ink:#eaf3ef; --muted:#9db8b0; --green:#2f8f6f; --lime:#a8d84e;
+  --radius:16px; --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(8,26,22,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:Poppins;font-weight:700;font-size:1.1rem;letter-spacing:.02em}
+.logo span{color:var(--lime)}
+.links{display:flex;gap:28px;font-size:.92rem;color:var(--muted)}
+.links a:hover{color:var(--lime)}
+.menu-btn{display:none;background:none;border:0;color:var(--ink);font-size:1.5rem;cursor:pointer}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:96px 0 88px}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:620px;height:620px;background:radial-gradient(circle,rgba(47,143,111,.35),transparent 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:56px;align-items:center;position:relative}
+.kicker{font-size:.85rem;color:var(--lime);letter-spacing:.08em;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(168,216,78,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(168,216,78,0)}}
+h1{font-family:Poppins;font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.05;font-weight:700;letter-spacing:-.01em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--lime),#5fc79a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:22px;font-size:1.12rem;color:var(--muted);max-width:560px}
+.lead b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:.95rem;transition:.2s}
+.btn.primary{background:var(--lime);color:#0b241e}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px rgba(168,216,78,.6)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.photo-card{position:relative;justify-self:center}
+.photo-card .ring{width:300px;height:300px;border-radius:50%;padding:8px;background:conic-gradient(from 140deg,var(--lime),var(--green),transparent 70%,var(--lime))}
+.photo-card img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 18%;border:6px solid var(--bg)}
+.badge{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.82rem;box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
+.badge b{display:block;font-family:Poppins;color:var(--lime);font-size:1.15rem;line-height:1.1}
+.b1{left:-34px;bottom:34px}.b2{right:-26px;top:26px}
+
+/* sections */
+section{padding:88px 0}
+.sec-head{margin-bottom:44px}
+.sec-head .mono{color:var(--lime);font-size:.85rem}
+h2{font-family:Poppins;font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:600;margin-top:6px}
+.sec-head p{color:var(--muted);margin-top:10px;max-width:620px}
+.alt{background:var(--bg2)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
+.about-grid p{color:var(--muted);margin-bottom:16px;font-size:1.04rem}
+.about-grid p b{color:var(--ink)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.fact b{font-family:Poppins;font-size:1.9rem;color:var(--lime);display:block;line-height:1.1}
+.fact span{color:var(--muted);font-size:.9rem}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.filters button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:999px;font:500 .88rem Inter;cursor:pointer;transition:.2s}
+.filters button.on,.filters button:hover{background:var(--lime);border-color:var(--lime);color:#0b241e}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;transition:.25s;position:relative}
+.proj:hover{transform:translateY(-4px);border-color:rgba(168,216,78,.45);box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
+.proj.featured{grid-column:span 1;background:linear-gradient(160deg,#164034,var(--card) 60%)}
+.proj .type{font-size:.75rem;color:var(--lime);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.proj .type i{font-style:normal;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500}
+.proj h3{font-family:Poppins;font-size:1.18rem;font-weight:600;margin-bottom:10px}
+.proj p{color:var(--muted);font-size:.94rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tag{font-family:"JetBrains Mono";font-size:.74rem;padding:4px 9px;border-radius:6px;background:rgba(168,216,78,.08);color:#cfe7bf;border:1px solid rgba(168,216,78,.18)}
+.proj .link{margin-top:18px;font-size:.88rem;font-weight:600;color:var(--lime);display:inline-flex;gap:6px;align-items:center}
+.proj .link:hover{text-decoration:underline}
+.proj .private{margin-top:18px;font-size:.84rem;color:var(--muted)}
+.more{margin-top:40px;border-top:1px solid var(--line);padding-top:28px}
+.more h4{font-family:Poppins;font-weight:600;margin-bottom:14px;color:var(--muted);font-size:.95rem}
+.mini{display:flex;flex-wrap:wrap;gap:10px}
+.mini a{border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:.88rem;color:var(--muted);transition:.2s}
+.mini a:hover{border-color:var(--lime);color:var(--ink)}
+.mini a span{color:var(--lime);font-family:"JetBrains Mono";font-size:.75rem;margin-left:6px}
+
+/* timeline */
+.timeline{position:relative;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--lime),var(--green),transparent)}
+.item{position:relative;margin-bottom:34px}
+.item::before{content:"";position:absolute;left:-29px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg2);border:3px solid var(--lime)}
+.item .when{font-family:"JetBrains Mono";font-size:.8rem;color:var(--lime)}
+.item h3{font-family:Poppins;font-size:1.15rem;font-weight:600;margin-top:2px}
+.item .org{color:var(--muted);font-size:.92rem;margin-bottom:8px}
+.item ul{color:var(--muted);padding-left:18px;font-size:.95rem}
+.item li{margin-bottom:4px}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
+.edu{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:16px}
+.edu h3{font-family:Poppins;font-size:1.02rem;font-weight:600}
+.edu span{color:var(--muted);font-size:.88rem}
+.lang{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.lang span{color:var(--muted)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.skill h3{font-family:Poppins;font-size:1rem;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.skill h3 svg{width:22px;height:22px;fill:var(--lime)}
+.skill .tags{margin-top:0}
+
+/* contact */
+.contact{text-align:center}
+.contact h2{font-size:clamp(2rem,4.4vw,3rem)}
+.contact p{color:var(--muted);max-width:560px;margin:14px auto 0}
+.contact .cta{justify-content:center}
+.socials{display:flex;justify-content:center;gap:14px;margin-top:30px}
+.socials a{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;transition:.2s}
+.socials a:hover{border-color:var(--lime);transform:translateY(-2px)}
+.socials svg{width:20px;height:20px;fill:var(--ink)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.85rem;text-align:center}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:960px){
+  .hero-grid,.about-grid,.two{grid-template-columns:1fr}
+  .photo-card{order:-1}
+  .grid{grid-template-columns:1fr 1fr}
+  .skills{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line)}
+  .links.open{display:flex}
+  .links a{padding:14px 24px;border-top:1px solid var(--line)}
+  .menu-btn{display:block}
+  .grid,.skills,.facts{grid-template-columns:1fr}
+  .photo-card .ring{width:220px;height:220px}
+  .b1{left:-10px}.b2{right:-10px}
+  section{padding:64px 0}.hero{padding:56px 0 64px}
+}
+</style>
 </head>
-<body class="bg-gray-50 font-sans">
-    <!-- Barra de Navegação -->
-    <nav class="bg-white shadow-lg fixed w-full z-50 transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="flex justify-between items-center py-4">
-                <div class="flex items-center">
-                    <span class="text-2xl font-bold text-blue-600">{"/Dev"}</span>
-                    <span class="ml-2 text-xl font-semibold">Antonio Menelau</span>
-                </div>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#home" class="text-gray-600 hover:text-blue-600 transition">Home</a>
-                    <a href="#sobre" class="text-gray-600 hover:text-blue-600 transition">Sobre</a>
-                    <a href="#projetos" class="text-gray-600 hover:text-blue-600 transition">Projetos</a>
-                    <a href="#skills" class="text-gray-600 hover:text-blue-600 transition">Skills</a>
-                    <a href="#contato" class="text-gray-600 hover:text-blue-600 transition">Contato</a>
-                </div>
-                <div class="md:hidden">
-                    <button id="menu-button" class="text-gray-600 focus:outline-none">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#topo" class="logo">antonio<span>.dev</span></a>
+    <button class="menu-btn" aria-label="Abrir menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <div class="links" onclick="this.classList.remove('open')">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </nav>
+</header>
+
+<main id="topo">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker mono">disponível para novas oportunidades</div>
+        <h1>Olá, sou Antonio.<br>Crio <em>sistemas e automações</em> que resolvem problemas reais.</h1>
+        <p class="lead">Analista e Desenvolvedor de Sistemas formado pela <b>FATEC</b>. Desenvolvo sistemas de gestão, automações e aplicações web com <b>Python, SQL, Java e PHP</b> — do levantamento de requisitos à implantação.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projetos">Ver projetos
+            <svg viewBox="0 0 24 24"><path d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6z"/></svg></a>
+          <a class="btn ghost" href="assets/Antonio_Menelau_Curriculo.pdf" download>Baixar currículo
+            <svg viewBox="0 0 24 24"><path d="M12 16l-5-5 1.4-1.4 2.6 2.6V4h2v8.2l2.6-2.6L17 11zm-7 2h14v2H5z"/></svg></a>
         </div>
-        <!-- Menu Mobile -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white pb-4 px-4">
-            <a href="#home" class="block py-2 text-gray-600 hover:text-blue-600">Home</a>
-            <a href="#sobre" class="block py-2 text-gray-600 hover:text-blue-600">Sobre</a>
-            <a href="#projetos" class="block py-2 text-gray-600 hover:text-blue-600">Projetos</a>
-            <a href="#skills" class="block py-2 text-gray-600 hover:text-blue-600">Skills</a>
-            <a href="#contato" class="block py-2 text-gray-600 hover:text-blue-600">Contato</a>
+      </div>
+      <div class="photo-card">
+        <div class="ring"><img src="assets/foto.jpg" alt="Foto de Antonio Menelau"></div>
+        <div class="badge b1"><b>3+ anos</b>desenvolvendo</div>
+        <div class="badge b2"><b>FATEC</b>ADS · 2025</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="mono">01 · sobre mim</span><h2>Do hardware ao código</h2></div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>Comecei pela <b>eletrônica e mecatrônica</b>, consertando computadores e entendendo como cada peça funciona. Isso me levou à infraestrutura de TI, onde atuei por dois anos dando suporte a todos os departamentos da <b>Prefeitura de Mococa</b>: servidores, redes e sistemas em produção.</p>
+          <p>Desde 2022 trabalho como <b>desenvolvedor freelancer</b>. Converso com quem vive o problema, mapeio o processo e entrego a solução de ponta a ponta: requisitos, modelagem de dados, desenvolvimento, versionamento com Git e implantação.</p>
+          <p>Essa combinação me dá uma visão completa: escrevo código pensando em <b>quem vai usar</b> e em <b>como ele vai rodar em produção</b>. Hoje estou expandindo minha stack com C#/.NET, React e automações com IA.</p>
         </div>
-    </nav>
-
-    <!-- Seção Hero -->
-    <section id="home" class="pt-32 pb-20 px-4 bg-gradient-to-b from-white to-blue-50">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between">
-            <div class="md:w-1/2 text-center md:text-left mb-10 md:mb-0">
-                <p class="text-blue-600 font-semibold mb-2">Olá, eu sou</p>
-                <h1 class="text-5xl md:text-6xl font-bold text-gray-800 mb-4">
-                    Antonio Menelau
-                </h1>
-                <h2 class="text-3xl md:text-4xl font-bold gradient-text mb-6">
-                    Desenvolvedor Full Stack
-                </h2>
-                <p class="text-xl text-gray-600 mb-8 max-w-xl">
-                    Transformando ideias em soluções digitais robustas e escaláveis com foco em performance e experiência do usuário.
-                </p>
-                <div class="flex flex-wrap gap-4 justify-center md:justify-start">
-                    <a href="#contato" class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition shadow-md">
-                        Vamos conversar!
-                    </a>
-                    <a href="#projetos" class="border-2 border-blue-600 text-blue-600 px-8 py-3 rounded-lg hover:bg-blue-50 transition">
-                        Ver projetos
-                    </a>
-                </div>
-            </div>
-            <div class="md:w-1/2 flex justify-center">
-                <div class="relative">
-                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-full bg-blue-100 overflow-hidden flex items-center justify-center border-4 border-white shadow-xl">
-                        <!-- Substitua por sua foto ou mantenha como está -->
-                        <img src="Antonio-Menelau.png" alt="Antonio Menelau" class="w-full h-full object-cover">
-                    </div>
-                    <div class="absolute -bottom-4 -right-4 bg-white p-3 rounded-full shadow-lg">
-                        <i class="fab fa-python text-3xl text-blue-600"></i>
-                    </div>
-                </div>
-            </div>
+        <div class="facts reveal">
+          <div class="fact"><b>4+</b><span>sistemas entregues para clientes reais</span></div>
+          <div class="fact"><b>15+</b><span>repositórios públicos no GitHub</span></div>
+          <div class="fact"><b>2 anos</b><span>em infraestrutura de TI no setor público</span></div>
+          <div class="fact"><b>ES · EN</b><span>espanhol B1 e inglês técnico</span></div>
         </div>
-        <!-- Tecnologias/Linguagens em destaque -->
-        <div class="max-w-7xl mx-auto mt-16">
-            <div class="p-6 bg-white rounded-xl shadow-md">
-                <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12">
-                    <div class="text-center">
-                        <i class="fab fa-python text-4xl text-gray-700 mb-2"></i>
-                        <p class="text-sm font-medium">Python</p>
-                    </div>
-                    <div class="text-center">
-                        <i class="fab fa-js text-4xl text-gray-700 mb-2"></i>
-                        <p class="text-sm font-medium">JavaScript</p>
-                    </div>
-                    <div class="text-center">
-                        <i class="fab fa-react text-4xl text-gray-700 mb-2"></i>
-                        <p class="text-sm font-medium">React</p>
-                    </div>
-                    <div class="text-center">
-                        <i class="fab fa-node-js text-4xl text-gray-700 mb-2"></i>
-                        <p class="text-sm font-medium">Node.js</p>
-                    </div>
-                    <div class="text-center">
-                        <i class="fab fa-html5 text-4xl text-gray-700 mb-2"></i>
-                        <p class="text-sm font-medium">HTML5/CSS3</p>
-                    </div>
-                    <div class="text-center">
-                        <i class="fas fa-database text-4xl text-gray-700 mb-2"></i>
-                        <p class="text-sm font-medium">SQL/NoSQL</p>
-                    </div>
-                </div>
-            </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="mono">02 · projetos</span><h2>O que eu já construí</h2>
+        <p>Projetos para clientes reais e projetos acadêmicos e pessoais publicados no meu GitHub.</p></div>
+
+      <div class="filters reveal">
+        <button class="on" data-f="all">Todos</button>
+        <button data-f="cliente">Clientes</button>
+        <button data-f="python">Python</button>
+        <button data-f="web">Web</button>
+        <button data-f="infra">Infra & redes</button>
+      </div>
+
+      <div class="grid">
+        <article class="proj featured reveal" data-c="cliente">
+          <div class="type">Cliente · Freelance <i>Hotelaria</i></div>
+          <h3>Gestão de Quartos para Motel</h3>
+          <p>Sistema de controle de ocupação de quartos que agilizou o atendimento e organizou o controle financeiro da empresa.</p>
+          <div class="tags"><span class="tag">Sistema de gestão</span><span class="tag">Banco de dados</span><span class="tag">Financeiro</span></div>
+          <div class="private">🔒 Código privado do cliente</div>
+        </article>
+
+        <article class="proj featured reveal" data-c="cliente python">
+          <div class="type">Cliente · Freelance <i>Jurídico</i></div>
+          <h3>Automação de Documentos Jurídicos</h3>
+          <p>Automação para um escritório de advocacia que gera automaticamente os documentos dos clientes, eliminando trabalho manual repetitivo.</p>
+          <div class="tags"><span class="tag">Automação</span><span class="tag">Geração de documentos</span></div>
+          <div class="private">🔒 Código privado do cliente</div>
+        </article>
+
+        <article class="proj featured reveal" data-c="cliente web">
+          <div class="type">Projeto social <i>Educação</i></div>
+          <h3>Projeto Beija-Flor</h3>
+          <p>Sistema de cadastro de alunos e gestão de seus documentos, além do site institucional do projeto, desenvolvido em parceria.</p>
+          <div class="tags"><span class="tag">Cadastro</span><span class="tag">Gestão de documentos</span><span class="tag">Site</span></div>
+          <div class="private">🔒 Código privado</div>
+        </article>
+
+        <article class="proj reveal" data-c="web">
+          <div class="type">TCC · FATEC <i>Varejo</i></div>
+          <h3>Lite PDV</h3>
+          <p>Sistema de ponto de venda leve e gratuito para pequenos varejistas: estoque, vendas, formas de pagamento, QR Code PIX, código de barras e relatórios.</p>
+          <div class="tags"><span class="tag">Requisitos</span><span class="tag">Documentação</span><span class="tag">PIX</span></div>
+          <a class="link" href="https://github.com/AntonioMenelau/TG-FATEC" target="_blank" rel="noopener">Ver no GitHub →</a>
+        </article>
+
+        <article class="proj reveal" data-c="web">
+          <div class="type">Acadêmico <i>Rede social</i></div>
+          <h3>FatecConnect</h3>
+          <p>Aplicação web para conectar usuários, com autenticação, gerenciamento de perfil, timeline, posts e comentários.</p>
+          <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Auth</span></div>
+          <a class="link" href="https://github.com/AntonioMenelau/FatecConnect-TG" target="_blank" rel="noopener">Ver no GitHub →</a>
+        </article>
+
+        <article class="proj reveal" data-c="python infra web">
+          <div class="type">Pessoal <i>Monitoramento</i></div>
+          <h3>Stalker</h3>
+          <p>Agente em Python que coleta dados de hardware, rede e SO dos computadores e envia para um servidor Apache + PHP, com painel web protegido por JWT.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">PHP</span><span class="tag">Apache</span><span class="tag">JWT</span></div>
+          <a class="link" href="https://github.com/AntonioMenelau/Stalker" target="_blank" rel="noopener">Ver no GitHub →</a>
+        </article>
+
+        <article class="proj reveal" data-c="python infra">
+          <div class="type">Pessoal <i>Redes</i></div>
+          <h3>Connections Client</h3>
+          <p>Ferramenta para facilitar o acesso remoto aos computadores de uma mesma rede empresarial.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Redes</span><span class="tag">Acesso remoto</span></div>
+          <a class="link" href="https://github.com/AntonioMenelau/connections-client" target="_blank" rel="noopener">Ver no GitHub →</a>
+        </article>
+
+        <article class="proj reveal" data-c="python">
+          <div class="type">Pessoal <i>Desktop</i></div>
+          <h3>Tela de Login & Cadastro</h3>
+          <p>Aplicação desktop de cadastro e autenticação de usuários com interface criada no Qt Designer e persistência em SQLite.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">PyQt5</span><span class="tag">SQLite</span></div>
+          <a class="link" href="https://github.com/AntonioMenelau/ProjetoTelaLogin" target="_blank" rel="noopener">Ver no GitHub →</a>
+        </article>
+
+        <article class="proj reveal" data-c="python infra">
+          <div class="type">Pessoal <i>Suporte</i></div>
+          <h3>PopUp de Manutenção</h3>
+          <p>Notificação automática que avisa o usuário quando chega a data de refazer a manutenção preventiva do computador.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Automação</span></div>
+          <a class="link" href="https://github.com/AntonioMenelau/Projeto-PopUPManutencao" target="_blank" rel="noopener">Ver no GitHub →</a>
+        </article>
+      </div>
+
+      <div class="more reveal">
+        <h4>Outros repositórios e estudos</h4>
+        <div class="mini">
+          <a href="https://github.com/AntonioMenelau/JavaSpring-Portfolio" target="_blank" rel="noopener">JavaSpring-Portfolio<span>Java</span></a>
+          <a href="https://github.com/AntonioMenelau/PHPApache-Portifolio" target="_blank" rel="noopener">PHPApache-Portfolio<span>PHP</span></a>
+          <a href="https://github.com/AntonioMenelau/Curso-em-Video" target="_blank" rel="noopener">Curso em Vídeo<span>Python</span></a>
+          <a href="https://github.com/AntonioMenelau/BrainFuck-Study" target="_blank" rel="noopener">BrainFuck-Study<span>esolang</span></a>
+          <a href="https://github.com/AntonioMenelau/FreeCad-Exercicios" target="_blank" rel="noopener">FreeCad-Exercícios<span>CAD</span></a>
+          <a href="https://github.com/AntonioMenelau?tab=repositories" target="_blank" rel="noopener">Ver todos →</a>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Seção Sobre Mim -->
-    <section id="sobre" class="py-20 px-4">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl font-bold text-center mb-12 relative">
-                Sobre <span class="gradient-text">Mim</span>
-                <div class="absolute w-20 h-1 bg-blue-600 bottom-0 left-1/2 transform -translate-x-1/2 mt-2"></div>
-            </h2>
-            <div class="flex flex-col md:flex-row items-center gap-12">
-                <div class="md:w-1/2">
-                    <div class="bg-white p-6 shadow-lg rounded-xl border-l-4 border-blue-600">
-                        <h3 class="text-2xl font-semibold mb-4">Minha Jornada</h3>
-                        <p class="text-gray-600 mb-4">
-                            Desenvolvedor Full Stack apaixonado por criar soluções tecnológicas que resolvem problemas reais. Com 3 anos de experiência no desenvolvimento de aplicações web, tenho focado principalmente em Python e ecossistema JavaScript.
-                        </p>
-                        <p class="text-gray-600 mb-4">
-                            Tenho experiência no desenvolvimento de aplicações escaláveis, automatização de processos e implementação de interfaces intuitivas e responsivas.
-                        </p>
-                        <p class="text-gray-600">
-                            Minha abordagem combina pensamento analítico com práticas de desenvolvimento modernas para criar software robusto, testável e de alta qualidade.
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap gap-4 mt-6">
-                        <div class="flex items-center bg-blue-50 p-3 rounded-lg">
-                            <i class="fas fa-code text-blue-600 mr-2"></i>
-                            <span class="font-medium">15+ Projetos</span>
-                        </div>
-                        <div class="flex items-center bg-blue-50 p-3 rounded-lg">
-                            <i class="fas fa-briefcase text-blue-600 mr-2"></i>
-                            <span class="font-medium">4+ Anos de Experiência</span>
-                        </div>
-                        <div class="flex items-center bg-blue-50 p-3 rounded-lg">
-                            <i class="fas fa-user-graduate text-blue-600 mr-2"></i>
-                            <span class="font-medium">Graduação em Analise e Desenvolvimento de Sistema</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="md:w-1/2 space-y-4">
-                    <div class="bg-white p-5 rounded-xl shadow hover:shadow-md transition">
-                        <h4 class="text-xl font-semibold mb-2 flex items-center">
-                            <i class="fas fa-laptop-code text-blue-600 mr-2"></i>
-                            Desenvolvimento Web
-                        </h4>
-                        <p class="text-gray-600">
-                            Criação de aplicações web completas, desde o back-end até interfaces responsivas e acessíveis.
-                        </p>
-                    </div>
-                    <div class="bg-white p-5 rounded-xl shadow hover:shadow-md transition">
-                        <h4 class="text-xl font-semibold mb-2 flex items-center">
-                            <i class="fas fa-robot text-blue-600 mr-2"></i>
-                            Automação
-                        </h4>
-                        <p class="text-gray-600">
-                            Desenvolvimento de scripts e ferramentas para automação de processos e tarefas repetitivas.
-                        </p>
-                    </div>
-                    <div class="bg-white p-5 rounded-xl shadow hover:shadow-md transition">
-                        <h4 class="text-xl font-semibold mb-2 flex items-center">
-                            <i class="fas fa-database text-blue-600 mr-2"></i>
-                            Banco de Dados
-                        </h4>
-                        <p class="text-gray-600">
-                            Modelagem, otimização e administração de bancos de dados SQL e NoSQL.
-                        </p>
-                    </div>
-                </div>
-            </div>
+  <!-- EXPERIÊNCIA -->
+  <section id="experiencia" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="mono">03 · trajetória</span><h2>Experiência & formação</h2></div>
+      <div class="two">
+        <div class="timeline">
+          <div class="item reveal">
+            <div class="when">2022 — atual</div>
+            <h3>Desenvolvedor de Sistemas</h3>
+            <div class="org">Freelancer · empresas e projetos locais</div>
+            <ul>
+              <li>Sistemas de gestão e automações do levantamento de requisitos à implantação.</li>
+              <li>Modelagem de bancos relacionais (MySQL, SQLite) e versionamento com Git/GitFlow.</li>
+              <li>Sites e blogs WordPress hospedados na Hostinger e Hostgator.</li>
+            </ul>
+          </div>
+          <div class="item reveal">
+            <div class="when">2024 — 2025</div>
+            <h3>Técnico de Infraestrutura de TI</h3>
+            <div class="org">Prefeitura Municipal de Mococa</div>
+            <ul>
+              <li>Manutenção de servidores, redes e sistemas usados pelos departamentos.</li>
+              <li>Instalação e atualização de sistemas; atendimento a servidores e cidadãos.</li>
+            </ul>
+          </div>
+          <div class="item reveal">
+            <div class="when">2023 — 2024</div>
+            <h3>Estagiário Técnico em TI</h3>
+            <div class="org">Prefeitura Municipal de Mococa</div>
+            <ul><li>Suporte à infraestrutura de todos os departamentos e suporte remoto a usuários.</li></ul>
+          </div>
+          <div class="item reveal">
+            <div class="when">2022 — 2023</div>
+            <h3>Técnico em TI</h3>
+            <div class="org">MasterTech Soluções em Informática</div>
+            <ul><li>Diagnóstico e manutenção de hardware e reaproveitamento de componentes.</li></ul>
+          </div>
         </div>
-    </section>
-
-    <!-- Seção Skills -->
-    <section id="skills" class="py-20 bg-white px-4">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl font-bold text-center mb-12 relative">
-                Minhas <span class="gradient-text">Habilidades</span>
-                <div class="absolute w-20 h-1 bg-blue-600 bottom-0 left-1/2 transform -translate-x-1/2 mt-2"></div>
-            </h2>
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Front-end -->
-                <div class="p-6 border rounded-xl hover:shadow-lg transition skill-card bg-white">
-                    <div class="flex items-center mb-4">
-                        <div class="bg-blue-100 p-3 rounded-lg">
-                            <i class="fas fa-code text-blue-600 text-xl"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold ml-3">Front-end</h3>
-                    </div>
-                    <ul class="space-y-3">
-                        <li class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-2"></i>
-                            <span>JavaScript/TypeScript</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-2"></i>
-                            <span>HTML5, CSS3</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-2"></i>
-                            <span>Tailwind CSS, Bootstrap</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-2"></i>
-                            <span>Responsive Design</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Back-end -->
-                <div class="p-6 border rounded-xl hover:shadow-lg transition skill-card bg-white">
-                    <div class="flex items-center mb-4">
-                        <div class="bg-blue-100 p-3 rounded-lg">
-                            <i class="fas fa-server text-blue-600 text-xl"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold ml-3">Back-end</h3>
-                    </div>
-                    <ul class="space-y-3">
-                        <li class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-2"></i>
-                            <span>Django, Flask</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-2"></i>
-                            <span>FastAPI</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-2"></i>
-                            <span>REST APIs</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-2"></i>
-                            <span>SQL (PostgreSQL, MySQL, SQLite)</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-2"></i>
-                            <span>Docker, Git</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Python -->
-                <div class="p-6 border rounded-xl hover:shadow-lg transition skill-card bg-white">
-                    <div class="flex items-center mb-4">
-                        <div class="bg-blue-100 p-3 rounded-lg">
-                            <i class="fab fa-python text-blue-600 text-xl"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold ml-3">Python</h3>
-                    </div>
-                    <ul class="space-y-3">
-                        <li class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-2"></i>
-                            <span>Automação</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-2"></i>
-                            <span>Pandas, NumPy</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-2"></i>
-                            <span>Análise de Dados</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-2"></i>
-                            <span>Pytest</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-check text-green-500 mr-2"></i>
-                            <span>API Integration</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            
-            <!-- Barra de progresso de habilidades adicionais -->
-            <div class="mt-16 bg-white p-8 rounded-xl shadow">
-                <h3 class="text-2xl font-semibold mb-6">Outras Habilidades</h3>
-                <div class="space-y-6">
-                    <div>
-                        <div class="flex justify-between mb-1">
-                            <span class="font-medium">Metodologias Ágeis</span>
-                            <span>90%</span>
-                        </div>
-                        <div class="w-full bg-gray-200 rounded-full h-2.5">
-                            <div class="bg-blue-600 h-2.5 rounded-full" style="width: 90%"></div>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="flex justify-between mb-1">
-                            <span class="font-medium">UI/UX Design</span>
-                            <span>85%</span>
-                        </div>
-                        <div class="w-full bg-gray-200 rounded-full h-2.5">
-                            <div class="bg-blue-600 h-2.5 rounded-full" style="width: 85%"></div>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="flex justify-between mb-1">
-                            <span class="font-medium">DevOps</span>
-                            <span>80%</span>
-                        </div>
-                        <div class="w-full bg-gray-200 rounded-full h-2.5">
-                            <div class="bg-blue-600 h-2.5 rounded-full" style="width: 80%"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div>
+          <div class="edu reveal"><span class="mono" style="color:var(--lime);font-size:.8rem">2022 — 2025</span><h3>Tecnologia em Análise e Desenvolvimento de Sistemas</h3><span>FATEC Mococa · Concluído</span></div>
+          <div class="edu reveal"><span class="mono" style="color:var(--lime);font-size:.8rem">2018 — 2020</span><h3>Técnico em Mecatrônica</h3><span>ETEC (ELETRO) Mococa</span></div>
+          <div class="reveal" style="margin-top:28px">
+            <h3 style="font-family:Poppins;font-weight:600;font-size:1rem;margin-bottom:6px">Idiomas</h3>
+            <div class="lang">Português <span>Nativo</span></div>
+            <div class="lang">Espanhol <span>Intermediário (B1)</span></div>
+            <div class="lang">Inglês <span>Básico (A2) · leitura técnica</span></div>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Seção Projetos -->
-    <section id="projetos" class="py-20 px-4 bg-gray-50">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl font-bold text-center mb-12 relative">
-                Projetos <span class="gradient-text">Destacados</span>
-                <div class="absolute w-20 h-1 bg-blue-600 bottom-0 left-1/2 transform -translate-x-1/2 mt-2"></div>
-            </h2>
-            
-            <!-- Filtro de Projetos -->
-            <div class="flex flex-wrap justify-center gap-4 mb-12">
-                <button class="px-4 py-2 bg-blue-600 text-white rounded-full shadow-md hover:bg-blue-700 transition">Todos</button>
-                <button class="px-4 py-2 bg-white text-gray-700 rounded-full shadow-md hover:bg-gray-100 transition">Web</button>
-                <button class="px-4 py-2 bg-white text-gray-700 rounded-full shadow-md hover:bg-gray-100 transition">Automação</button>
-                <button class="px-4 py-2 bg-white text-gray-700 rounded-full shadow-md hover:bg-gray-100 transition">API</button>
-            </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Card Projeto 1 -->
-                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition project-card">
-                    <div class="overflow-hidden h-48">
-                        <img src="/api/placeholder/600/400" alt="Sistema de Automação" class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">Sistema de Automação</h3>
-                        <p class="text-gray-600 mb-4">Sistema completo de automação de processos empresariais usando Python e Selenium com dashboard em React.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium">Python</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium">Selenium</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium">React</span>
-                        </div>
-                        <div class="flex space-x-4">
-                            <a href="#" class="text-blue-600 hover:underline flex items-center">
-                                <i class="fab fa-github mr-1"></i> Código
-                            </a>
-                            <a href="#" class="text-blue-600 hover:underline flex items-center">
-                                <i class="fas fa-external-link-alt mr-1"></i> Demo
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Card Projeto 2 -->
-                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition project-card">
-                    <div class="overflow-hidden h-48">
-                        <img src="/api/placeholder/600/400" alt="E-commerce Dashboard" class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">E-commerce Dashboard</h3>
-                        <p class="text-gray-600 mb-4">Dashboard administrativo para plataforma de e-commerce com análise de vendas e gerenciamento de produtos.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium">Next.js</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium">Django</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium">PostgreSQL</span>
-                        </div>
-                        <div class="flex space-x-4">
-                            <a href="#" class="text-blue-600 hover:underline flex items-center">
-                                <i class="fab fa-github mr-1"></i> Código
-                            </a>
-                            <a href="#" class="text-blue-600 hover:underline flex items-center">
-                                <i class="fas fa-external-link-alt mr-1"></i> Demo
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Card Projeto 3 -->
-                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition project-card">
-                    <div class="overflow-hidden h-48">
-                        <img src="/api/placeholder/600/400" alt="API RESTful" class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">API RESTful</h3>
-                        <p class="text-gray-600 mb-4">API completa para sistema de gerenciamento de tarefas com autenticação JWT e documentação automática.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium">FastAPI</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium">Pydantic</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-medium">SQLAlchemy</span>
-                        </div>
-                        <div class="flex space-x-4">
-                            <a href="#" class="text-blue-600 hover:underline flex items-center">
-                                <i class="fab fa-github mr-1"></i> Código
-                            </a>
-                            <a href="#" class="text-blue-600 hover:underline flex items-center">
-                                <i class="fas fa-external-link-alt mr-1"></i> Docs
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Ver Mais Projetos -->
-            <div class="text-center mt-12">
-                <a href="https://github.com/AntonioMenelau" target="_blank" class="inline-flex items-center px-6 py-3 bg-white border border-blue-600 text-blue-600 rounded-lg hover:bg-blue-50 transition shadow-sm">
-                    <i class="fab fa-github mr-2"></i>
-                    Ver mais projetos no GitHub
-                </a>
-            </div>
+  <!-- HABILIDADES -->
+  <section id="habilidades">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="mono">04 · habilidades</span><h2>Stack & ferramentas</h2></div>
+      <div class="skills">
+        <div class="skill reveal">
+          <h3><svg viewBox="0 0 24 24"><path d="M8 3L2 12l6 9 1.6-1.2L4.5 12l5.1-7.8zm8 0l-1.6 1.2 5.1 7.8-5.1 7.8L16 21l6-9z"/></svg>Linguagens</h3>
+          <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">HTML/CSS</span></div>
         </div>
-    </section>
-
-    <!-- Seção Estatísticas -->
-    <section class="py-16 bg-blue-600 text-white">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-8 text-center">
-                <div>
-                    <div class="text-4xl font-bold mb-2">15+</div>
-                    <p class="text-blue-100">Projetos Completos</p>
-                </div>
-                <div>
-                    <div class="text-4xl font-bold mb-2">4+</div>
-                    <p class="text-blue-100">Anos de Experiência</p>
-                </div>
-                <div>
-                    <div class="text-4xl font-bold mb-2">17+</div>
-                    <p class="text-blue-100">Contribuições Open Source</p>
-                </div>
-            </div>
+        <div class="skill reveal">
+          <h3><svg viewBox="0 0 24 24"><path d="M12 2C7 2 3 3.8 3 6v12c0 2.2 4 4 9 4s9-1.8 9-4V6c0-2.2-4-4-9-4zm0 2c4.4 0 7 1.5 7 2s-2.6 2-7 2-7-1.5-7-2 2.6-2 7-2zm7 14c0 .5-2.6 2-7 2s-7-1.5-7-2v-2.3c1.6.8 4.2 1.3 7 1.3s5.4-.5 7-1.3zm0-5c0 .5-2.6 2-7 2s-7-1.5-7-2v-2.3c1.6.8 4.2 1.3 7 1.3s5.4-.5 7-1.3z"/></svg>Dados</h3>
+          <div class="tags"><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span><span class="tag">Modelagem</span></div>
         </div>
-    </section>
-
-<!-- Seção Testemunhos -->
-    <section class="py-20 px-4 bg-white">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl font-bold text-center mb-12 relative">
-                O que <span class="gradient-text">Dizem</span>
-                <div class="absolute w-20 h-1 bg-blue-600 bottom-0 left-1/2 transform -translate-x-1/2 mt-2"></div>
-            </h2>
-        
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition">
-                    <div class="flex items-center mb-4">
-                        <img src="/api/placeholder/50/50" alt="Cliente" class="w-12 h-12 rounded-full object-cover mr-4">
-                        <div>
-                            <h4 class="font-semibold">Ana Silva</h4>
-                            <p class="text-gray-600 text-sm">CEO, Empresa ABC</p>
-                        </div>
-                    </div>
-                    <p class="text-gray-700 mb-4">
-                        "Trabalhar com este desenvolvedor foi uma experiência extraordinária. A capacidade técnica aliada à comunicação clara e entrega no prazo fizeram toda a diferença em nosso projeto."
-                    </p>
-                    <div class="flex text-yellow-400">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                </div>
-                
-                <!-- Testemunho 2 -->
-                <div class="bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition">
-                    <div class="flex items-center mb-4">
-                        <img src="/api/placeholder/50/50" alt="Cliente" class="w-12 h-12 rounded-full object-cover mr-4">
-                        <div>
-                            <h4 class="font-semibold">Carlos Mendes</h4>
-                            <p class="text-gray-600 text-sm">CTO, Startup XYZ</p>
-                        </div>
-                    </div>
-                    <p class="text-gray-700 mb-4">
-                        "A qualidade do código e a atenção aos detalhes impressionam. Conseguiu resolver problemas complexos com soluções elegantes que superaram nossas expectativas."
-                    </p>
-                    <div class="flex text-yellow-400">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                </div>
-                
-                <!-- Testemunho 3 -->
-                <div class="bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition">
-                    <div class="flex items-center mb-4">
-                        <img src="/api/placeholder/50/50" alt="Cliente" class="w-12 h-12 rounded-full object-cover mr-4">
-                        <div>
-                            <h4 class="font-semibold">Mariana Costa</h4>
-                            <p class="text-gray-600 text-sm">Gestora de Projetos</p>
-                        </div>
-                    </div>
-                    <p class="text-gray-700 mb-4">
-                        "Além de entregar um produto de altíssima qualidade, sua capacidade de entender as necessidades do negócio e propor melhorias fez toda a diferença em nosso projeto."
-                    </p>
-                    <div class="flex text-yellow-400">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                </div>
-            </div>
+        <div class="skill reveal">
+          <h3><svg viewBox="0 0 24 24"><path d="M4 4h16v6H4zm0 10h16v6H4zm3-8v2h2V6zm0 10v2h2v-2z"/></svg>Infra & DevOps</h3>
+          <div class="tags"><span class="tag">Git/GitFlow</span><span class="tag">Linux</span><span class="tag">Windows</span><span class="tag">Redes</span><span class="tag">Apache</span><span class="tag">Tomcat</span></div>
         </div>
-    </section>
-
-    <!-- Seção Contato -->
-    <section id="contato" class="py-20 px-4 bg-gray-50">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl font-bold text-center mb-12 relative">
-                Entre em <span class="gradient-text">Contato</span>
-                <div class="absolute w-20 h-1 bg-blue-600 bottom-0 left-1/2 transform -translate-x-1/2 mt-2"></div>
-            </h2>
-            
-            <div class="flex flex-col md:flex-row gap-10">
-                <!-- Formulário de Contato -->
-                <div class="md:w-2/3 bg-white p-8 rounded-xl shadow-md">
-                    <h3 class="text-2xl font-semibold mb-6">Envie uma mensagem</h3>
-                    <form>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                            <div>
-                                <label for="name" class="block text-gray-700 mb-2">Nome</label>
-                                <input type="text" id="name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Seu nome">
-                            </div>
-                            <div>
-                                <label for="email" class="block text-gray-700 mb-2">Email</label>
-                                <input type="email" id="email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="seu.email@exemplo.com">
-                            </div>
-                        </div>
-                        <div class="mb-6">
-                            <label for="subject" class="block text-gray-700 mb-2">Assunto</label>
-                            <input type="text" id="subject" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Assunto da mensagem">
-                        </div>
-                        <div class="mb-6">
-                            <label for="message" class="block text-gray-700 mb-2">Mensagem</label>
-                            <textarea id="message" rows="5" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Sua mensagem..."></textarea>
-                        </div>
-                        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition shadow-md">
-                            Enviar Mensagem
-                        </button>
-                    </form>
-                </div>
-                
-                <!-- Informações de Contato -->
-                <div class="md:w-1/3 space-y-6">
-                    <div class="bg-white p-6 rounded-xl shadow-md">
-                        <h3 class="text-xl font-semibold mb-4">Informações de Contato</h3>
-                        <div class="space-y-4">
-                            <div class="flex items-start">
-                                <div class="bg-blue-100 p-3 rounded-full mr-4">
-                                    <i class="fas fa-map-marker-alt text-blue-600"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-medium">Localização</h4>
-                                    <p class="text-gray-600">Mococa, SP - Brasil</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start">
-                                <div class="bg-blue-100 p-3 rounded-full mr-4">
-                                    <i class="fas fa-envelope text-blue-600"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-medium">Email</h4>
-                                    <p class="text-gray-600">tonimenelau@gmail.com</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start">
-                                <div class="bg-blue-100 p-3 rounded-full mr-4">
-                                    <i class="fas fa-phone text-blue-600"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-medium">Telefone</h4>
-                                    <p class="text-gray-600">+55 (19) 99419-7105</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Redes Sociais -->
-                    <div class="bg-white p-6 rounded-xl shadow-md">
-                        <h3 class="text-xl font-semibold mb-4">Redes Sociais</h3>
-                        <div class="flex flex-wrap gap-3">
-                            <a href="#" class="bg-blue-600 text-white p-3 rounded-full hover:bg-blue-700 transition">
-                                <i class="fab fa-linkedin-in"></i>
-                            </a>
-                            <a href="#" class="bg-gray-800 text-white p-3 rounded-full hover:bg-black transition">
-                                <i class="fab fa-github"></i>
-                            </a>
-                            <a href="#" class="bg-blue-400 text-white p-3 rounded-full hover:bg-blue-500 transition">
-                                <i class="fab fa-twitter"></i>
-                            </a>
-                            <a href="#" class="bg-red-600 text-white p-3 rounded-full hover:bg-red-700 transition">
-                                <i class="fab fa-youtube"></i>
-                            </a>
-                            <a href="#" class="bg-pink-600 text-white p-3 rounded-full hover:bg-pink-700 transition">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="skill reveal">
+          <h3><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>Em evolução</h3>
+          <div class="tags"><span class="tag">C# / .NET</span><span class="tag">React</span><span class="tag">N8N</span><span class="tag">IA aplicada</span></div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-12 px-4">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="mb-6 md:mb-0">
-                    <div class="flex items-center">
-                        <span class="text-2xl font-bold text-blue-400">{"/Dev"}</span>
-                        <span class="ml-2 text-xl font-semibold">Antonio Menelau</span>
-                    </div>
-                    <p class="mt-2 text-gray-400">
-                        Desenvolvedor Full Stack apaixonado por criar<br>
-                        soluções web de alta qualidade.
-                    </p>
-                </div>
-                
-                <div class="flex flex-wrap gap-8">
-                    <div>
-                        <h4 class="text-lg font-semibold mb-3">Links Rápidos</h4>
-                        <ul class="space-y-2">
-                            <li><a href="#home" class="text-gray-400 hover:text-white transition">Home</a></li>
-                            <li><a href="#sobre" class="text-gray-400 hover:text-white transition">Sobre</a></li>
-                            <li><a href="#projetos" class="text-gray-400 hover:text-white transition">Projetos</a></li>
-                            <li><a href="#skills" class="text-gray-400 hover:text-white transition">Skills</a></li>
-                        </ul>
-                    </div>
-                    
-                    <div>
-                        <h4 class="text-lg font-semibold mb-3">Recursos</h4>
-                        <ul class="space-y-2">
-                            <li><a href="#" class="text-gray-400 hover:text-white transition">Blog</a></li>
-                            <li><a href="#" class="text-gray-400 hover:text-white transition">GitHub</a></li>
-                            <li><a href="#" class="text-gray-400 hover:text-white transition">LinkedIn</a></li>
-                            <li><a href="#" class="text-gray-400 hover:text-white transition">Currículo</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            
-            <hr class="my-8 border-gray-700">
-            
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <p class="text-gray-400 mb-4 md:mb-0">
-                    &copy; 2025 Antonio Menelau. Todos os direitos reservados.
-                </p>
-                <p class="text-gray-400">
-                    Desenvolvido com <i class="fas fa-heart text-red-500"></i> e muito <i class="fas fa-coffee text-yellow-800"></i>
-                </p>
-            </div>
-        </div>
-    </footer>
+  <!-- CONTATO -->
+  <section id="contato" class="alt contact">
+    <div class="wrap reveal">
+      <span class="mono" style="color:var(--lime);font-size:.85rem">05 · contato</span>
+      <h2>Vamos conversar?</h2>
+      <p>Estou aberto a vagas de desenvolvimento e análise de sistemas, com preferência por Ribeirão Preto/SP, e a novos projetos freelance.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:tonimenelau@gmail.com">tonimenelau@gmail.com</a>
+        <a class="btn ghost" href="https://wa.me/5519994197105" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/AntonioMenelau" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+        <a href="https://www.linkedin.com/in/antonio-menelau-8aa9a8234" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+        <a href="https://linktr.ee/antoniomenelaus" target="_blank" rel="noopener" aria-label="Linktree"><svg viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.2 4.2l-1.8 1.8-1.4-1.4 1.8-1.8a1 1 0 1 0-1.4-1.4L12 13.4a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.2-4.2l1.8-1.8 1.4 1.4-1.8 1.8a1 1 0 1 0 1.4 1.4L12 10.6a1 1 0 0 1 1.4 0z"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
 
-    <!-- Botão Voltar ao Topo -->
-    <button id="back-to-top" class="fixed bottom-8 right-8 bg-blue-600 text-white p-3 rounded-full shadow-lg hidden">
-        <i class="fas fa-arrow-up"></i>
-    </button>
+<footer><div class="wrap">© <span id="y"></span> Antonio Menelau · Mococa/SP · Feito com HTML, CSS e JS</div></footer>
 
-    <!-- Scripts -->
-    <script>
-        // Menu Mobile Toggle
-        const menuButton = document.getElementById('menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        
-        menuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        
-        // Navbar Scroll Effect
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('py-2');
-                navbar.classList.remove('py-4');
-            } else {
-                navbar.classList.add('py-4');
-                navbar.classList.remove('py-2');
-            }
-        });
-        
-        // Smooth Scroll para Links de Navegação
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-                
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                    
-                    // Fechar menu mobile se estiver aberto
-                    if (!mobileMenu.classList.contains('hidden')) {
-                        mobileMenu.classList.add('hidden');
-                    }
-                }
-            });
-        });
-        
-        // Botão Voltar ao Topo
-        const backToTopBtn = document.getElementById('back-to-top');
-        
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                backToTopBtn.classList.remove('hidden');
-            } else {
-                backToTopBtn.classList.add('hidden');
-            }
-        });
-        
-        backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-    </script>
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+// filtro de projetos
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  const f = b.dataset.f;
+  document.querySelectorAll('.proj').forEach(p => {
+    p.style.display = (f === 'all' || p.dataset.c.split(' ').includes(f)) ? '' : 'none';
+  });
+}));
+// animação ao rolar
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
