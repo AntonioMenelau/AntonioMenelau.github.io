@@ -96,6 +96,8 @@ h2{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:600;line-height:1.15}
 .kpi b em{font-style:normal;color:var(--accent)}
 .kpi span{font-size:.86rem;color:var(--muted);margin-top:4px}
 .kpi .note{font-size:.84rem;color:var(--muted)}
+.proj .live{display:inline-block;margin-top:16px;font-size:.88rem;font-weight:600;color:var(--accent)}
+.proj .live:hover{text-decoration:underline}
 .subhead{font-family:"Inter Tight",Inter,sans-serif;font-size:1.02rem;font-weight:600;color:var(--ink);margin:56px 0 18px}
 .repos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .repo{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;transition:border-color .2s}
@@ -222,7 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap">
       <div class="res"><b>~90%</b><span>menos tempo para gerar documentos jurídicos (de 40–50 min para ~5 min)</span></div>
       <div class="res"><b>&lt; 1 min</b><span>por consulta no Conselho Tutelar, antes 10–20 min</span></div>
-      <div class="res"><b>6</b><span>sistemas e sites em uso por clientes e pelo setor público</span></div>
+      <div class="res"><b>7</b><span>sistemas e sites em uso por clientes e pelo setor público</span></div>
       <div class="res"><b>44</b><span>setores atendidos na TI da Prefeitura de Mococa</span></div>
     </div>
   </div>
@@ -245,7 +247,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <!-- PROJETOS -->
   <section id="projetos">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="num mono">02 — PROJETOS</span><div><h2>Projetos em produção</h2><p>Sistemas desenvolvidos para clientes e para o setor público. O código é privado, mas posso apresentar as soluções em entrevista.</p></div></div>
+      <div class="sec-head reveal"><span class="num mono">02 — PROJETOS</span><div><h2>Projetos em produção</h2><p>Sistemas e sites desenvolvidos para clientes e para o setor público. O código é privado, mas posso apresentar as soluções em entrevista.</p></div></div>
 
       <div class="plist">
         <article class="proj reveal">
@@ -279,6 +281,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <div class="tags"><span class="tag">Python</span><span class="tag">PyQt5</span><span class="tag">Qt Designer</span><span class="tag">SQLite</span><span class="tag">python-docx</span></div>
           </div>
           <div class="kpi"><small>Resultado</small><b>20–25 min → <em>7–10 min</em></b><span>por cadastro</span></div>
+        </article>
+
+        <article class="proj reveal">
+          <div>
+            <div class="kind">WConsulting · Consultoria · 2024</div>
+            <h3>Site com painel administrativo</h3>
+            <div class="role">Desenvolvedor full stack</div>
+            <p>Site institucional de uma consultoria em engenharia de produção, com painel administrativo para o próprio cliente editar as seções do site. Fiz as adaptações necessárias para publicar em uma hospedagem de baixo custo que o cliente já tinha contratado.</p>
+            <div class="tags"><span class="tag">PHP</span><span class="tag">SQLite</span><span class="tag">Painel admin</span><span class="tag">Deploy</span></div>
+            <a class="live" href="https://assessoriawconsulting.com.br/" target="_blank" rel="noopener">Ver site no ar →</a>
+          </div>
+          <div class="kpi"><small>Entrega</small><span class="note">Cliente atualiza o conteúdo sozinho, sem depender de programador</span></div>
         </article>
 
         <article class="proj reveal">
@@ -341,6 +355,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <ul>
               <li>Automação jurídica que reduziu a elaboração de documentos de 40–50 min para cerca de 5 min.</li>
               <li>Sistema de cadastro do Projeto Beija-Flor: de 20–25 min para 7–10 min por aluno.</li>
+              <li>Site da WConsulting em PHP e SQLite, com painel administrativo para o cliente editar o conteúdo.</li>
               <li>Requisitos e priorização com o cliente, desenvolvimento full stack e testes; sites em WordPress e PHP.</li>
             </ul>
           </div>
