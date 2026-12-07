@@ -93,6 +93,9 @@ h2{font-family:Poppins;font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:600;marg
 .tag{font-family:"JetBrains Mono";font-size:.74rem;padding:4px 9px;border-radius:6px;background:rgba(168,216,78,.08);color:#cfe7bf;border:1px solid rgba(168,216,78,.18)}
 .proj .link{margin-top:18px;font-size:.88rem;font-weight:600;color:var(--lime);display:inline-flex;gap:6px;align-items:center}
 .proj .link:hover{text-decoration:underline}
+.proj .metric{margin:12px 0 2px;padding:10px 12px;border-radius:10px;background:rgba(168,216,78,.09);border:1px solid rgba(168,216,78,.25);font-size:.88rem;color:var(--ink)}
+.proj .metric b{color:var(--lime);font-family:Poppins}
+.proj .role{font-size:.8rem;color:var(--lime);margin:-4px 0 8px;font-weight:500}
 .proj .private{margin-top:18px;font-size:.84rem;color:var(--muted)}
 .more{margin-top:40px;border-top:1px solid var(--line);padding-top:28px}
 .more h4{font-family:Poppins;font-weight:600;margin-bottom:14px;color:var(--muted);font-size:.95rem}
@@ -119,7 +122,7 @@ h2{font-family:Poppins;font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:600;marg
 .lang span{color:var(--muted)}
 
 /* skills */
-.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
 .skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .skill h3{font-family:Poppins;font-size:1rem;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
 .skill h3 svg{width:22px;height:22px;fill:var(--lime)}
@@ -205,15 +208,15 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
       <div class="sec-head reveal"><span class="mono">01 · sobre mim</span><h2>Do hardware ao código</h2></div>
       <div class="about-grid">
         <div class="reveal">
-          <p>Comecei pela <b>eletrônica e mecatrônica</b>, consertando computadores e entendendo como cada peça funciona. Isso me levou à infraestrutura de TI, onde atuei por dois anos dando suporte a todos os departamentos da <b>Prefeitura de Mococa</b>: servidores, redes e sistemas em produção.</p>
+          <p>Comecei pela <b>eletrônica e mecatrônica</b>, consertando computadores e entendendo como cada peça funciona. Isso me levou à infraestrutura de TI, onde atuei por dois anos dando suporte a <b>44 setores da Prefeitura de Mococa</b>. Lá também desenvolvi a aplicação web que substituiu o antigo sistema em DOS do <b>Conselho Tutelar</b>.</p>
           <p>Desde 2022 trabalho como <b>desenvolvedor freelancer</b>. Converso com quem vive o problema, mapeio o processo e entrego a solução de ponta a ponta: requisitos, modelagem de dados, desenvolvimento, versionamento com Git e implantação.</p>
           <p>Essa combinação me dá uma visão completa: escrevo código pensando em <b>quem vai usar</b> e em <b>como ele vai rodar em produção</b>. Hoje estou expandindo minha stack com C#/.NET, React e automações com IA.</p>
         </div>
         <div class="facts reveal">
-          <div class="fact"><b>4+</b><span>sistemas entregues para clientes reais</span></div>
+          <div class="fact"><b>6</b><span>sistemas e sites em uso por clientes e pelo setor público</span></div>
           <div class="fact"><b>15+</b><span>repositórios públicos no GitHub</span></div>
           <div class="fact"><b>2 anos</b><span>em infraestrutura de TI no setor público</span></div>
-          <div class="fact"><b>ES · EN</b><span>espanhol B1 e inglês técnico</span></div>
+          <div class="fact"><b>~90%</b><span>menos tempo para gerar documentos jurídicos</span></div>
         </div>
       </div>
     </div>
@@ -227,35 +230,68 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 
       <div class="filters reveal">
         <button class="on" data-f="all">Todos</button>
-        <button data-f="cliente">Clientes</button>
+        <button data-f="cliente">Em produção</button>
         <button data-f="python">Python</button>
         <button data-f="web">Web</button>
         <button data-f="infra">Infra & redes</button>
       </div>
 
       <div class="grid">
-        <article class="proj featured reveal" data-c="cliente">
-          <div class="type">Cliente · Freelance <i>Hotelaria</i></div>
-          <h3>Gestão de Quartos para Motel</h3>
-          <p>Sistema de controle de ocupação de quartos que agilizou o atendimento e organizou o controle financeiro da empresa.</p>
-          <div class="tags"><span class="tag">Sistema de gestão</span><span class="tag">Banco de dados</span><span class="tag">Financeiro</span></div>
+        <article class="proj featured reveal" data-c="cliente python web">
+          <div class="type">Setor público · 2024–2025 <i>Prefeitura</i></div>
+          <h3>Cadastro de Crianças · Conselho Tutelar</h3>
+          <div class="role">Desenvolvedor full stack</div>
+          <p>Aplicação web que substituiu um sistema em DOS que rodava em um único PC. Agora todo o setor acessa pela rede, com busca por vários campos e rotina para corrigir cadastros incorretos.</p>
+          <div class="metric">Consultas de <b>10–20 min</b> para <b>menos de 1 min</b></div>
+          <div class="tags"><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">Tailwind</span></div>
+          <div class="private">🔒 Sistema interno com dados sensíveis</div>
+        </article>
+
+        <article class="proj featured reveal" data-c="cliente python">
+          <div class="type">Cliente · 2022 <i>Jurídico</i></div>
+          <h3>Automação de Documentos Jurídicos</h3>
+          <div class="role">Requisitos · Full stack Python</div>
+          <p>Sistema desktop para um escritório de advocacia que gera os documentos dos clientes automaticamente, com busca de documentos e métricas que o escritório não tinha.</p>
+          <div class="metric">Cada documento de <b>40–50 min</b> para <b>~5 min</b></div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">python-docx</span><span class="tag">JSON</span></div>
           <div class="private">🔒 Código privado do cliente</div>
         </article>
 
         <article class="proj featured reveal" data-c="cliente python">
-          <div class="type">Cliente · Freelance <i>Jurídico</i></div>
-          <h3>Automação de Documentos Jurídicos</h3>
-          <p>Automação para um escritório de advocacia que gera automaticamente os documentos dos clientes, eliminando trabalho manual repetitivo.</p>
-          <div class="tags"><span class="tag">Automação</span><span class="tag">Geração de documentos</span></div>
+          <div class="type">Cliente · 2024 <i>Projeto social</i></div>
+          <h3>Projeto Beija-Flor · Cadastro</h3>
+          <div class="role">Requisitos · Full stack Python</div>
+          <p>Sistema de cadastro de alunos e gestão de documentos, com busca e métricas para o projeto.</p>
+          <div class="metric">Cadastro de <b>20–25 min</b> para <b>7–10 min</b></div>
+          <div class="tags"><span class="tag">PyQt5</span><span class="tag">Qt Designer</span><span class="tag">SQLite</span><span class="tag">python-docx</span></div>
+          <div class="private">🔒 Código privado</div>
+        </article>
+
+        <article class="proj reveal" data-c="cliente python">
+          <div class="type">Cliente · 2022 <i>Hotelaria</i></div>
+          <h3>Marajás · Gestão de Quartos</h3>
+          <div class="role">Backend Python · Desktop · QA</div>
+          <p>Controle de ocupação dos quartos, impressão de comprovantes e novas métricas para análise do negócio.</p>
+          <div class="tags"><span class="tag">PyQt5</span><span class="tag">Qt Designer</span><span class="tag">SQLite</span></div>
           <div class="private">🔒 Código privado do cliente</div>
         </article>
 
-        <article class="proj featured reveal" data-c="cliente web">
-          <div class="type">Projeto social <i>Educação</i></div>
-          <h3>Projeto Beija-Flor</h3>
-          <p>Sistema de cadastro de alunos e gestão de seus documentos, além do site institucional do projeto, desenvolvido em parceria.</p>
-          <div class="tags"><span class="tag">Cadastro</span><span class="tag">Gestão de documentos</span><span class="tag">Site</span></div>
-          <div class="private">🔒 Código privado</div>
+        <article class="proj reveal" data-c="cliente web">
+          <div class="type">Cliente · 2025 <i>Advocacia</i></div>
+          <h3>Site Gabriel Tavares Advocacia</h3>
+          <div class="role">Desenvolvedor web</div>
+          <p>Atualização do site em WordPress e criação de 12 novas páginas em PHP.</p>
+          <div class="tags"><span class="tag">WordPress</span><span class="tag">PHP</span></div>
+          <div class="private">🌐 Site do cliente</div>
+        </article>
+
+        <article class="proj reveal" data-c="cliente web">
+          <div class="type">Cliente · 2024 <i>Projeto social</i></div>
+          <h3>Projeto Beija-Flor · Site</h3>
+          <div class="role">Gestão do projeto web</div>
+          <p>Definição de escopo, precificação a partir dos custos, hospedagem, domínio e manutenção do site institucional.</p>
+          <div class="tags"><span class="tag">hPanel</span><span class="tag">Domínio .com</span><span class="tag">Escopo</span></div>
+          <div class="private">🌐 Site institucional</div>
         </article>
 
         <article class="proj reveal" data-c="web">
@@ -332,9 +368,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
             <h3>Desenvolvedor de Sistemas</h3>
             <div class="org">Freelancer · empresas e projetos locais</div>
             <ul>
-              <li>Sistemas de gestão e automações do levantamento de requisitos à implantação.</li>
-              <li>Modelagem de bancos relacionais (MySQL, SQLite) e versionamento com Git/GitFlow.</li>
-              <li>Sites e blogs WordPress hospedados na Hostinger e Hostgator.</li>
+              <li>Automação jurídica que reduziu a elaboração de documentos de 40–50 min para ~5 min.</li>
+              <li>Sistema de cadastro do Projeto Beija-Flor: de 20–25 min para 7–10 min por aluno.</li>
+              <li>Requisitos e priorização com o cliente, desenvolvimento full stack e testes (QA); sites em WordPress e PHP.</li>
             </ul>
           </div>
           <div class="item reveal">
@@ -342,8 +378,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
             <h3>Técnico de Infraestrutura de TI</h3>
             <div class="org">Prefeitura Municipal de Mococa</div>
             <ul>
-              <li>Manutenção de servidores, redes e sistemas usados pelos departamentos.</li>
-              <li>Instalação e atualização de sistemas; atendimento a servidores e cidadãos.</li>
+              <li>Aplicação web do Conselho Tutelar (Flask, SQLite, Tailwind): consultas de 10–20 min para menos de 1 min.</li>
+              <li>Suporte de TI a 44 setores, incluindo os distritos de Igaraí e São Benedito.</li>
             </ul>
           </div>
           <div class="item reveal">
@@ -356,12 +392,12 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
             <div class="when">2022 — 2023</div>
             <h3>Técnico em TI</h3>
             <div class="org">MasterTech Soluções em Informática</div>
-            <ul><li>Diagnóstico e manutenção de hardware e reaproveitamento de componentes.</li></ul>
+            <ul><li>Diagnóstico, manutenção de hardware e reparo eletrônico.</li></ul>
           </div>
         </div>
         <div>
           <div class="edu reveal"><span class="mono" style="color:var(--lime);font-size:.8rem">2022 — 2025</span><h3>Tecnologia em Análise e Desenvolvimento de Sistemas</h3><span>FATEC Mococa · Concluído</span></div>
-          <div class="edu reveal"><span class="mono" style="color:var(--lime);font-size:.8rem">2018 — 2020</span><h3>Técnico em Mecatrônica</h3><span>ETEC (ELETRO) Mococa</span></div>
+          <div class="edu reveal"><span class="mono" style="color:var(--lime);font-size:.8rem">2018 — 2020</span><h3>Técnico em Mecatrônica</h3><span>ETEC João Baptista de Lima Figueiredo · Mococa</span></div>
           <div class="reveal" style="margin-top:28px">
             <h3 style="font-family:Poppins;font-weight:600;font-size:1rem;margin-bottom:6px">Idiomas</h3>
             <div class="lang">Português <span>Nativo</span></div>
@@ -385,6 +421,10 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
         <div class="skill reveal">
           <h3><svg viewBox="0 0 24 24"><path d="M12 2C7 2 3 3.8 3 6v12c0 2.2 4 4 9 4s9-1.8 9-4V6c0-2.2-4-4-9-4zm0 2c4.4 0 7 1.5 7 2s-2.6 2-7 2-7-1.5-7-2 2.6-2 7-2zm7 14c0 .5-2.6 2-7 2s-7-1.5-7-2v-2.3c1.6.8 4.2 1.3 7 1.3s5.4-.5 7-1.3zm0-5c0 .5-2.6 2-7 2s-7-1.5-7-2v-2.3c1.6.8 4.2 1.3 7 1.3s5.4-.5 7-1.3z"/></svg>Dados</h3>
           <div class="tags"><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span><span class="tag">Modelagem</span></div>
+        </div>
+        <div class="skill reveal">
+          <h3><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zm2 2v8h14V6zM8 18h8v2H8z"/></svg>Frameworks & libs</h3>
+          <div class="tags"><span class="tag">Flask</span><span class="tag">PyQt5 / Qt Designer</span><span class="tag">Tkinter</span><span class="tag">python-docx</span><span class="tag">Tailwind</span><span class="tag">WordPress</span></div>
         </div>
         <div class="skill reveal">
           <h3><svg viewBox="0 0 24 24"><path d="M4 4h16v6H4zm0 10h16v6H4zm3-8v2h2V6zm0 10v2h2v-2z"/></svg>Infra & DevOps</h3>
