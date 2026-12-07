@@ -3,220 +3,240 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Antonio Menelau · Desenvolvedor de Sistemas</title>
-<meta name="description" content="Portfólio de Antonio Menelau — Analista e Desenvolvedor de Sistemas. Python, SQL, Java, PHP, automação de processos e sistemas de gestão.">
-<meta property="og:title" content="Antonio Menelau · Desenvolvedor de Sistemas">
-<meta property="og:description" content="Sistemas de gestão, automações e aplicações web. Python · SQL · Java · PHP · Git.">
+<title>Antonio Menelau · Analista e Desenvolvedor de Sistemas</title>
+<meta name="description" content="Portfólio de Antonio Menelau — Analista e Desenvolvedor de Sistemas. Sistemas de gestão, automações e aplicações web em Python, Flask, SQL e PHP.">
+<meta property="og:title" content="Antonio Menelau · Analista e Desenvolvedor de Sistemas">
+<meta property="og:description" content="Sistemas de gestão, automações e aplicações web com resultados medidos. Python · Flask · SQL · PHP.">
 <meta property="og:image" content="assets/foto.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230e2b25'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23a8d84e'>AM</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23111418'/><text x='50%' y='55%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='%23ffffff'>AM</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#081a16; --bg2:#0e2b25; --card:#11332c; --line:rgba(168,216,78,.16);
-  --ink:#eaf3ef; --muted:#9db8b0; --green:#2f8f6f; --lime:#a8d84e;
-  --radius:16px; --max:1120px;
+  --bg:#fafaf8; --surface:#ffffff; --ink:#111418; --ink2:#2b3138; --muted:#5f6873; --faint:#8a929c;
+  --line:#e4e6e9; --accent:#1d6b54; --accent-soft:#eaf3ef; --dark:#0f1316;
+  --max:1120px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink2);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
 .mono{font-family:"JetBrains Mono",monospace}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;color:var(--ink);letter-spacing:-.015em}
 
 /* nav */
-header{position:sticky;top:0;z-index:50;background:rgba(8,26,22,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:50;background:rgba(250,250,248,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-family:Poppins;font-weight:700;font-size:1.1rem;letter-spacing:.02em}
-.logo span{color:var(--lime)}
-.links{display:flex;gap:28px;font-size:.92rem;color:var(--muted)}
-.links a:hover{color:var(--lime)}
-.menu-btn{display:none;background:none;border:0;color:var(--ink);font-size:1.5rem;cursor:pointer}
+.logo{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:1.02rem;color:var(--ink);display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.78rem;letter-spacing:.02em}
+.links{display:flex;gap:30px;font-size:.9rem;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.links .cv{color:var(--ink);font-weight:600;border-bottom:1.5px solid var(--accent)}
+.menu-btn{display:none;background:none;border:0;color:var(--ink);font-size:1.4rem;cursor:pointer}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding:96px 0 88px}
-.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:620px;height:620px;background:radial-gradient(circle,rgba(47,143,111,.35),transparent 65%);pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:56px;align-items:center;position:relative}
-.kicker{font-size:.85rem;color:var(--lime);letter-spacing:.08em;margin-bottom:18px;display:flex;align-items:center;gap:10px}
-.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(168,216,78,.18);animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(168,216,78,0)}}
-h1{font-family:Poppins;font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.05;font-weight:700;letter-spacing:-.01em}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--lime),#5fc79a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{margin-top:22px;font-size:1.12rem;color:var(--muted);max-width:560px}
-.lead b{color:var(--ink);font-weight:600}
-.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:.95rem;transition:.2s}
-.btn.primary{background:var(--lime);color:#0b241e}
-.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px rgba(168,216,78,.6)}
-.btn.ghost{border:1px solid var(--line);color:var(--ink)}
-.btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
-.btn svg{width:18px;height:18px;fill:currentColor}
-.photo-card{position:relative;justify-self:center}
-.photo-card .ring{width:300px;height:300px;border-radius:50%;padding:8px;background:conic-gradient(from 140deg,var(--lime),var(--green),transparent 70%,var(--lime))}
-.photo-card img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 18%;border:6px solid var(--bg)}
-.badge{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.82rem;box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
-.badge b{display:block;font-family:Poppins;color:var(--lime);font-size:1.15rem;line-height:1.1}
-.b1{left:-34px;bottom:34px}.b2{right:-26px;top:26px}
+.hero{padding:88px 0 72px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.5fr .8fr;gap:64px;align-items:center}
+.eyebrow{font-size:.78rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:20px}
+h1{font-size:clamp(2.6rem,5.6vw,4.2rem);line-height:1.02;font-weight:700}
+.title{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(1.15rem,2vw,1.4rem);color:var(--muted);font-weight:500;margin-top:14px}
+.lead{margin-top:26px;font-size:1.08rem;color:var(--ink2);max-width:580px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:8px;font-weight:600;font-size:.92rem;transition:background .2s,border-color .2s,color .2s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--accent)}
+.btn.ghost{border:1px solid #cfd3d8;color:var(--ink);background:var(--surface)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn svg{width:17px;height:17px;fill:currentColor}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:.86rem;color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:7px}
+.meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.portrait{justify-self:end;width:100%;max-width:320px}
+.portrait figure{aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#e9ebee;border:1px solid var(--line)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 22%;transform:scale(1.18);transform-origin:50% 25%}
+.portrait figcaption{margin-top:12px;font-size:.8rem;color:var(--faint);display:flex;justify-content:space-between}
+
+/* results strip */
+.results{background:var(--dark);color:#e9ecef}
+.results .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.res{padding:34px 26px;border-left:1px solid rgba(255,255,255,.09)}
+.res:first-child{border-left:0;padding-left:0}
+.res b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:2rem;font-weight:600;color:#fff;letter-spacing:-.02em;line-height:1.1}
+.res span{display:block;margin-top:8px;font-size:.86rem;color:#a7b0b9;line-height:1.45}
 
 /* sections */
-section{padding:88px 0}
-.sec-head{margin-bottom:44px}
-.sec-head .mono{color:var(--lime);font-size:.85rem}
-h2{font-family:Poppins;font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:600;margin-top:6px}
-.sec-head p{color:var(--muted);margin-top:10px;max-width:620px}
-.alt{background:var(--bg2)}
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:48px;align-items:baseline}
+.sec-head .num{font-size:.78rem;color:var(--faint);letter-spacing:.1em}
+h2{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:600;line-height:1.15}
+.sec-head p{color:var(--muted);margin-top:10px;max-width:640px}
+.body{display:grid;grid-template-columns:220px 1fr;gap:40px}
+.body > .side{font-size:.86rem;color:var(--muted)}
 
 /* about */
-.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
-.about-grid p{color:var(--muted);margin-bottom:16px;font-size:1.04rem}
-.about-grid p b{color:var(--ink)}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
-.fact{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-.fact b{font-family:Poppins;font-size:1.9rem;color:var(--lime);display:block;line-height:1.1}
-.fact span{color:var(--muted);font-size:.9rem}
+.about p{font-size:1.05rem;margin-bottom:18px;max-width:720px}
+.about p b{color:var(--ink);font-weight:600}
 
 /* projects */
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.filters button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:999px;font:500 .88rem Inter;cursor:pointer;transition:.2s}
-.filters button.on,.filters button:hover{background:var(--lime);border-color:var(--lime);color:#0b241e}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;transition:.25s;position:relative}
-.proj:hover{transform:translateY(-4px);border-color:rgba(168,216,78,.45);box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
-.proj.featured{grid-column:span 1;background:linear-gradient(160deg,#164034,var(--card) 60%)}
-.proj .type{font-size:.75rem;color:var(--lime);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
-.proj .type i{font-style:normal;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500}
-.proj h3{font-family:Poppins;font-size:1.18rem;font-weight:600;margin-bottom:10px}
-.proj p{color:var(--muted);font-size:.94rem;flex:1}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.tag{font-family:"JetBrains Mono";font-size:.74rem;padding:4px 9px;border-radius:6px;background:rgba(168,216,78,.08);color:#cfe7bf;border:1px solid rgba(168,216,78,.18)}
-.proj .link{margin-top:18px;font-size:.88rem;font-weight:600;color:var(--lime);display:inline-flex;gap:6px;align-items:center}
-.proj .link:hover{text-decoration:underline}
-.proj .metric{margin:12px 0 2px;padding:10px 12px;border-radius:10px;background:rgba(168,216,78,.09);border:1px solid rgba(168,216,78,.25);font-size:.88rem;color:var(--ink)}
-.proj .metric b{color:var(--lime);font-family:Poppins}
-.proj .role{font-size:.8rem;color:var(--lime);margin:-4px 0 8px;font-weight:500}
-.proj .private{margin-top:18px;font-size:.84rem;color:var(--muted)}
-.more{margin-top:40px;border-top:1px solid var(--line);padding-top:28px}
-.more h4{font-family:Poppins;font-weight:600;margin-bottom:14px;color:var(--muted);font-size:.95rem}
-.mini{display:flex;flex-wrap:wrap;gap:10px}
-.mini a{border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:.88rem;color:var(--muted);transition:.2s}
-.mini a:hover{border-color:var(--lime);color:var(--ink)}
-.mini a span{color:var(--lime);font-family:"JetBrains Mono";font-size:.75rem;margin-left:6px}
+.plist{display:grid;gap:18px}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px 30px;display:grid;grid-template-columns:1fr 280px;gap:32px;transition:border-color .2s,box-shadow .2s}
+.proj:hover{border-color:#c9ced4;box-shadow:0 10px 30px -22px rgba(17,20,24,.35)}
+.proj .kind{font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;color:var(--faint);font-weight:600;margin-bottom:8px}
+.proj h3{font-size:1.3rem;font-weight:600;line-height:1.25}
+.proj .role{font-size:.88rem;color:var(--accent);font-weight:500;margin-top:4px}
+.proj p{margin-top:12px;color:var(--ink2);font-size:.97rem;max-width:620px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.74rem;padding:3px 9px;border-radius:5px;background:#f1f2f4;color:var(--ink2);border:1px solid var(--line)}
+.kpi{border-left:1px solid var(--line);padding-left:28px;display:flex;flex-direction:column;justify-content:center}
+.kpi small{font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;color:var(--faint);font-weight:600}
+.kpi b{font-family:"Inter Tight",Inter,sans-serif;font-size:1.45rem;white-space:nowrap;font-weight:600;color:var(--ink);letter-spacing:-.02em;margin-top:6px;line-height:1.15}
+.kpi b em{font-style:normal;color:var(--accent)}
+.kpi span{font-size:.86rem;color:var(--muted);margin-top:4px}
+.kpi .note{font-size:.84rem;color:var(--muted)}
+.subhead{font-family:"Inter Tight",Inter,sans-serif;font-size:1.02rem;font-weight:600;color:var(--ink);margin:56px 0 18px}
+.repos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.repo{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;transition:border-color .2s}
+.repo:hover{border-color:var(--ink)}
+.repo .kind{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--faint);font-weight:600}
+.repo h4{font-family:"Inter Tight",Inter,sans-serif;font-size:1.05rem;color:var(--ink);margin-top:6px;font-weight:600}
+.repo p{font-size:.9rem;color:var(--muted);margin-top:6px;flex:1}
+.repo .go{margin-top:14px;font-size:.84rem;font-weight:600;color:var(--accent)}
+.others{margin-top:22px;font-size:.9rem;color:var(--muted)}
+.others a{color:var(--ink2);border-bottom:1px solid var(--line)}
+.others a:hover{border-color:var(--ink)}
 
-/* timeline */
-.timeline{position:relative;padding-left:30px}
-.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--lime),var(--green),transparent)}
-.item{position:relative;margin-bottom:34px}
-.item::before{content:"";position:absolute;left:-29px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg2);border:3px solid var(--lime)}
-.item .when{font-family:"JetBrains Mono";font-size:.8rem;color:var(--lime)}
-.item h3{font-family:Poppins;font-size:1.15rem;font-weight:600;margin-top:2px}
-.item .org{color:var(--muted);font-size:.92rem;margin-bottom:8px}
-.item ul{color:var(--muted);padding-left:18px;font-size:.95rem}
-.item li{margin-bottom:4px}
-.two{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
-.edu{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:16px}
-.edu h3{font-family:Poppins;font-size:1.02rem;font-weight:600}
-.edu span{color:var(--muted);font-size:.88rem}
-.lang{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+/* experience */
+.xp{border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:160px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+.job .when{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.82rem;color:var(--muted);padding-top:3px}
+.job h3{font-size:1.12rem;font-weight:600}
+.job .org{color:var(--muted);font-size:.92rem;margin-top:2px}
+.job ul{margin-top:10px;padding-left:18px;font-size:.95rem}
+.job li{margin-bottom:4px}
+.job li::marker{color:var(--faint)}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card .when{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;color:var(--muted)}
+.card h3{font-size:1rem;font-weight:600;margin-top:6px;line-height:1.35}
+.card span{font-size:.88rem;color:var(--muted)}
+.lang{display:flex;justify-content:space-between;font-size:.9rem;padding:5px 0;border-bottom:1px dashed var(--line)}
+.lang:last-child{border:0}
 .lang span{color:var(--muted)}
 
 /* skills */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
-.skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.skill h3{font-family:Poppins;font-size:1rem;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
-.skill h3 svg{width:22px;height:22px;fill:var(--lime)}
-.skill .tags{margin-top:0}
+.skills{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.skill{padding:24px 22px;border-left:1px solid var(--line)}
+.skill:first-child{border-left:0}
+.skill h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--faint);font-weight:600;font-family:Inter;margin-bottom:14px}
+.skill ul{list-style:none;font-size:.95rem;color:var(--ink)}
+.skill li{padding:3px 0}
+.skill.learn li{color:var(--muted)}
 
 /* contact */
-.contact{text-align:center}
-.contact h2{font-size:clamp(2rem,4.4vw,3rem)}
-.contact p{color:var(--muted);max-width:560px;margin:14px auto 0}
-.contact .cta{justify-content:center}
-.socials{display:flex;justify-content:center;gap:14px;margin-top:30px}
-.socials a{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;transition:.2s}
-.socials a:hover{border-color:var(--lime);transform:translateY(-2px)}
-.socials svg{width:20px;height:20px;fill:var(--ink)}
-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.85rem;text-align:center}
+.contact{background:var(--dark);color:#e9ecef;border:0}
+.contact h2{color:#fff;font-size:clamp(1.9rem,3.6vw,2.6rem)}
+.contact .sec-head .num{color:#7d8791}
+.contact p{color:#a7b0b9;max-width:560px;margin-top:12px}
+.clist{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.12)}
+.clist a{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:4px;transition:color .2s}
+.clist a small{font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;color:#7d8791;font-weight:600}
+.clist a span{color:#fff;font-size:.98rem}
+.clist a:hover span{color:#8fd3b6}
+footer{background:var(--dark);color:#7d8791;font-size:.84rem;padding:22px 0 30px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* reveal */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 
 /* responsive */
-@media (max-width:960px){
-  .hero-grid,.about-grid,.two{grid-template-columns:1fr}
-  .photo-card{order:-1}
-  .grid{grid-template-columns:1fr 1fr}
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .portrait{justify-self:start;max-width:260px;order:-1}
+  .sec-head,.body{grid-template-columns:1fr;gap:12px}
+  .results .wrap{grid-template-columns:1fr 1fr}
+  .res{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.09)}
+  .proj{grid-template-columns:1fr;gap:20px}
+  .kpi{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}
+  .repos,.edu-grid{grid-template-columns:1fr 1fr}
   .skills{grid-template-columns:1fr 1fr}
+  .skill{border-left:0;border-top:1px solid var(--line)}
+  .clist{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
-  .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line)}
+  .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
   .links.open{display:flex}
-  .links a{padding:14px 24px;border-top:1px solid var(--line)}
+  .links a{padding:14px 28px;border-top:1px solid var(--line)}
   .menu-btn{display:block}
-  .grid,.skills,.facts{grid-template-columns:1fr}
-  .photo-card .ring{width:220px;height:220px}
-  .b1{left:-10px}.b2{right:-10px}
-  section{padding:64px 0}.hero{padding:56px 0 64px}
+  .results .wrap,.repos,.edu-grid,.skills,.clist{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr;gap:6px}
+  section{padding:68px 0}.hero{padding:48px 0 56px}
 }
 </style>
 </head>
-<body>
+<body id="topo">
 
 <header>
   <nav class="wrap">
-    <a href="#topo" class="logo">antonio<span>.dev</span></a>
+    <a href="#topo" class="logo"><i>AM</i>Antonio Menelau</a>
     <button class="menu-btn" aria-label="Abrir menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
     <div class="links" onclick="this.classList.remove('open')">
       <a href="#sobre">Sobre</a>
       <a href="#projetos">Projetos</a>
       <a href="#experiencia">Experiência</a>
-      <a href="#habilidades">Habilidades</a>
+      <a href="#competencias">Competências</a>
       <a href="#contato">Contato</a>
+      <a class="cv" href="assets/Antonio_Menelau_Curriculo.pdf" download>Currículo</a>
     </div>
   </nav>
 </header>
 
-<main id="topo">
-  <!-- HERO -->
+<main>
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="kicker mono">disponível para novas oportunidades</div>
-        <h1>Olá, sou Antonio.<br>Crio <em>sistemas e automações</em> que resolvem problemas reais.</h1>
-        <p class="lead">Analista e Desenvolvedor de Sistemas formado pela <b>FATEC</b>. Desenvolvo sistemas de gestão, automações e aplicações web com <b>Python, SQL, Java e PHP</b> — do levantamento de requisitos à implantação.</p>
+        <div class="eyebrow">Disponível para novas oportunidades</div>
+        <h1>Antonio Menelau</h1>
+        <div class="title">Analista e Desenvolvedor de Sistemas</div>
+        <p class="lead">Desenvolvo sistemas de gestão, automações e aplicações web que reduzem trabalho manual e organizam a operação. Conduzo o projeto de ponta a ponta: levantamento de requisitos com quem usa, modelagem de dados, desenvolvimento, testes e implantação.</p>
         <div class="cta">
           <a class="btn primary" href="#projetos">Ver projetos
             <svg viewBox="0 0 24 24"><path d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6z"/></svg></a>
-          <a class="btn ghost" href="assets/Antonio_Menelau_Curriculo.pdf" download>Baixar currículo
+          <a class="btn ghost" href="assets/Antonio_Menelau_Curriculo.pdf" download>Baixar currículo (PDF)
             <svg viewBox="0 0 24 24"><path d="M12 16l-5-5 1.4-1.4 2.6 2.6V4h2v8.2l2.6-2.6L17 11zm-7 2h14v2H5z"/></svg></a>
         </div>
+        <div class="meta"><span>Mococa/SP · disponível para Ribeirão Preto</span><span>Python · Flask · SQL · PHP</span></div>
       </div>
-      <div class="photo-card">
-        <div class="ring"><img src="assets/foto.jpg" alt="Foto de Antonio Menelau"></div>
-        <div class="badge b1"><b>3+ anos</b>desenvolvendo</div>
-        <div class="badge b2"><b>FATEC</b>ADS · 2025</div>
+      <div class="portrait">
+        <figure><img src="assets/foto.jpg" alt="Foto de Antonio Menelau"></figure>
+        <figcaption><span>Tecnólogo em ADS · FATEC</span><span>2025</span></figcaption>
       </div>
     </div>
   </div>
 
-  <!-- SOBRE -->
-  <section id="sobre" class="alt">
+  <div class="results">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="mono">01 · sobre mim</span><h2>Do hardware ao código</h2></div>
-      <div class="about-grid">
-        <div class="reveal">
-          <p>Comecei pela <b>eletrônica e mecatrônica</b>, consertando computadores e entendendo como cada peça funciona. Isso me levou à infraestrutura de TI, onde atuei por dois anos dando suporte a <b>44 setores da Prefeitura de Mococa</b>. Lá também desenvolvi a aplicação web que substituiu o antigo sistema em DOS do <b>Conselho Tutelar</b>.</p>
-          <p>Desde 2022 trabalho como <b>desenvolvedor freelancer</b>. Converso com quem vive o problema, mapeio o processo e entrego a solução de ponta a ponta: requisitos, modelagem de dados, desenvolvimento, versionamento com Git e implantação.</p>
-          <p>Essa combinação me dá uma visão completa: escrevo código pensando em <b>quem vai usar</b> e em <b>como ele vai rodar em produção</b>. Hoje estou expandindo minha stack com C#/.NET, React e automações com IA.</p>
-        </div>
-        <div class="facts reveal">
-          <div class="fact"><b>6</b><span>sistemas e sites em uso por clientes e pelo setor público</span></div>
-          <div class="fact"><b>15+</b><span>repositórios públicos no GitHub</span></div>
-          <div class="fact"><b>2 anos</b><span>em infraestrutura de TI no setor público</span></div>
-          <div class="fact"><b>~90%</b><span>menos tempo para gerar documentos jurídicos</span></div>
+      <div class="res"><b>~90%</b><span>menos tempo para gerar documentos jurídicos (de 40–50 min para ~5 min)</span></div>
+      <div class="res"><b>&lt; 1 min</b><span>por consulta no Conselho Tutelar, antes 10–20 min</span></div>
+      <div class="res"><b>6</b><span>sistemas e sites em uso por clientes e pelo setor público</span></div>
+      <div class="res"><b>44</b><span>setores atendidos na TI da Prefeitura de Mococa</span></div>
+    </div>
+  </div>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num mono">01 — SOBRE</span><h2>Do hardware ao código</h2></div>
+      <div class="body about reveal">
+        <div class="side"></div>
+        <div>
+          <p>Comecei pela <b>eletrônica e pela mecatrônica</b>, com reparo de computadores e de placas. Depois fui para a infraestrutura de TI da <b>Prefeitura de Mococa</b>, onde dei suporte a 44 setores por dois anos e desenvolvi a aplicação web que substituiu o antigo sistema em DOS do Conselho Tutelar.</p>
+          <p>Desde 2022 desenvolvo sistemas sob demanda para escritórios, empresas e projetos sociais. Converso com quem vive o problema, mapeio o processo e entrego a solução com <b>resultado medido</b>, como reduzir uma tarefa de 45 minutos para 5.</p>
+          <p>Essa trajetória me dá uma visão completa: escrevo código pensando em quem vai usar e em como ele vai rodar no dia a dia. Hoje estou aprofundando meus estudos em C#/.NET, React e automação com IA.</p>
         </div>
       </div>
     </div>
@@ -225,156 +245,109 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   <!-- PROJETOS -->
   <section id="projetos">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="mono">02 · projetos</span><h2>O que eu já construí</h2>
-        <p>Projetos para clientes reais e projetos acadêmicos e pessoais publicados no meu GitHub.</p></div>
+      <div class="sec-head reveal"><span class="num mono">02 — PROJETOS</span><div><h2>Projetos em produção</h2><p>Sistemas desenvolvidos para clientes e para o setor público. O código é privado, mas posso apresentar as soluções em entrevista.</p></div></div>
 
-      <div class="filters reveal">
-        <button class="on" data-f="all">Todos</button>
-        <button data-f="cliente">Em produção</button>
-        <button data-f="python">Python</button>
-        <button data-f="web">Web</button>
-        <button data-f="infra">Infra & redes</button>
-      </div>
-
-      <div class="grid">
-        <article class="proj featured reveal" data-c="cliente python web">
-          <div class="type">Setor público · 2024–2025 <i>Prefeitura</i></div>
-          <h3>Cadastro de Crianças · Conselho Tutelar</h3>
-          <div class="role">Desenvolvedor full stack</div>
-          <p>Aplicação web que substituiu um sistema em DOS que rodava em um único PC. Agora todo o setor acessa pela rede, com busca por vários campos e rotina para corrigir cadastros incorretos.</p>
-          <div class="metric">Consultas de <b>10–20 min</b> para <b>menos de 1 min</b></div>
-          <div class="tags"><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">Tailwind</span></div>
-          <div class="private">🔒 Sistema interno com dados sensíveis</div>
+      <div class="plist">
+        <article class="proj reveal">
+          <div>
+            <div class="kind">Prefeitura de Mococa · 2024–2025</div>
+            <h3>Cadastro de crianças do Conselho Tutelar</h3>
+            <div class="role">Desenvolvedor full stack</div>
+            <p>Aplicação web que substituiu um sistema em DOS que rodava em um único computador. Agora todo o setor acessa pela rede, com busca por vários campos e uma rotina para corrigir cadastros incompletos ou incorretos.</p>
+            <div class="tags"><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">Tailwind CSS</span></div>
+          </div>
+          <div class="kpi"><small>Resultado</small><b>10–20 min → <em>&lt; 1 min</em></b><span>tempo de cada consulta</span></div>
         </article>
 
-        <article class="proj featured reveal" data-c="cliente python">
-          <div class="type">Cliente · 2022 <i>Jurídico</i></div>
-          <h3>Automação de Documentos Jurídicos</h3>
-          <div class="role">Requisitos · Full stack Python</div>
-          <p>Sistema desktop para um escritório de advocacia que gera os documentos dos clientes automaticamente, com busca de documentos e métricas que o escritório não tinha.</p>
-          <div class="metric">Cada documento de <b>40–50 min</b> para <b>~5 min</b></div>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">python-docx</span><span class="tag">JSON</span></div>
-          <div class="private">🔒 Código privado do cliente</div>
+        <article class="proj reveal">
+          <div>
+            <div class="kind">Escritório de advocacia · 2022</div>
+            <h3>Automação de documentos jurídicos</h3>
+            <div class="role">Requisitos e desenvolvimento full stack</div>
+            <p>Sistema desktop que gera automaticamente os documentos dos clientes do escritório, com busca de documentos e métricas que antes não existiam.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">python-docx</span><span class="tag">JSON</span></div>
+          </div>
+          <div class="kpi"><small>Resultado</small><b>40–50 min → <em>~5 min</em></b><span>por documento</span></div>
         </article>
 
-        <article class="proj featured reveal" data-c="cliente python">
-          <div class="type">Cliente · 2024 <i>Projeto social</i></div>
-          <h3>Projeto Beija-Flor · Cadastro</h3>
-          <div class="role">Requisitos · Full stack Python</div>
-          <p>Sistema de cadastro de alunos e gestão de documentos, com busca e métricas para o projeto.</p>
-          <div class="metric">Cadastro de <b>20–25 min</b> para <b>7–10 min</b></div>
-          <div class="tags"><span class="tag">PyQt5</span><span class="tag">Qt Designer</span><span class="tag">SQLite</span><span class="tag">python-docx</span></div>
-          <div class="private">🔒 Código privado</div>
+        <article class="proj reveal">
+          <div>
+            <div class="kind">Projeto Beija-Flor · 2024</div>
+            <h3>Sistema de cadastro de alunos</h3>
+            <div class="role">Requisitos e desenvolvimento full stack</div>
+            <p>Cadastro de alunos e gestão de documentos para um projeto social, com sistema de busca e métricas de acompanhamento.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">PyQt5</span><span class="tag">Qt Designer</span><span class="tag">SQLite</span><span class="tag">python-docx</span></div>
+          </div>
+          <div class="kpi"><small>Resultado</small><b>20–25 min → <em>7–10 min</em></b><span>por cadastro</span></div>
         </article>
 
-        <article class="proj reveal" data-c="cliente python">
-          <div class="type">Cliente · 2022 <i>Hotelaria</i></div>
-          <h3>Marajás · Gestão de Quartos</h3>
-          <div class="role">Backend Python · Desktop · QA</div>
-          <p>Controle de ocupação dos quartos, impressão de comprovantes e novas métricas para análise do negócio.</p>
-          <div class="tags"><span class="tag">PyQt5</span><span class="tag">Qt Designer</span><span class="tag">SQLite</span></div>
-          <div class="private">🔒 Código privado do cliente</div>
+        <article class="proj reveal">
+          <div>
+            <div class="kind">Marajás · Hotelaria · 2022</div>
+            <h3>Gestão de quartos</h3>
+            <div class="role">Backend Python, desenvolvimento desktop e testes (QA)</div>
+            <p>Controle de ocupação dos quartos, impressão de comprovantes e novas métricas para análise do negócio.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">PyQt5</span><span class="tag">Qt Designer</span><span class="tag">SQLite</span></div>
+          </div>
+          <div class="kpi"><small>Entrega</small><span class="note">Atendimento mais ágil e controle financeiro organizado</span></div>
         </article>
 
-        <article class="proj reveal" data-c="cliente web">
-          <div class="type">Cliente · 2025 <i>Advocacia</i></div>
-          <h3>Site Gabriel Tavares Advocacia</h3>
-          <div class="role">Desenvolvedor web</div>
-          <p>Atualização do site em WordPress e criação de 12 novas páginas em PHP.</p>
-          <div class="tags"><span class="tag">WordPress</span><span class="tag">PHP</span></div>
-          <div class="private">🌐 Site do cliente</div>
+        <article class="proj reveal">
+          <div>
+            <div class="kind">Gabriel Tavares Advocacia · 2025</div>
+            <h3>Site institucional</h3>
+            <div class="role">Desenvolvedor web</div>
+            <p>Atualização do site em WordPress e criação de novas páginas em PHP.</p>
+            <div class="tags"><span class="tag">WordPress</span><span class="tag">PHP</span></div>
+          </div>
+          <div class="kpi"><small>Entrega</small><b><em>12</em> páginas</b><span>novas, em PHP</span></div>
         </article>
 
-        <article class="proj reveal" data-c="cliente web">
-          <div class="type">Cliente · 2024 <i>Projeto social</i></div>
-          <h3>Projeto Beija-Flor · Site</h3>
-          <div class="role">Gestão do projeto web</div>
-          <p>Definição de escopo, precificação a partir dos custos, hospedagem, domínio e manutenção do site institucional.</p>
-          <div class="tags"><span class="tag">hPanel</span><span class="tag">Domínio .com</span><span class="tag">Escopo</span></div>
-          <div class="private">🌐 Site institucional</div>
-        </article>
-
-        <article class="proj reveal" data-c="web">
-          <div class="type">TCC · FATEC <i>Varejo</i></div>
-          <h3>Lite PDV</h3>
-          <p>Sistema de ponto de venda leve e gratuito para pequenos varejistas: estoque, vendas, formas de pagamento, QR Code PIX, código de barras e relatórios.</p>
-          <div class="tags"><span class="tag">Requisitos</span><span class="tag">Documentação</span><span class="tag">PIX</span></div>
-          <a class="link" href="https://github.com/AntonioMenelau/TG-FATEC" target="_blank" rel="noopener">Ver no GitHub →</a>
-        </article>
-
-        <article class="proj reveal" data-c="web">
-          <div class="type">Acadêmico <i>Rede social</i></div>
-          <h3>FatecConnect</h3>
-          <p>Aplicação web para conectar usuários, com autenticação, gerenciamento de perfil, timeline, posts e comentários.</p>
-          <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Auth</span></div>
-          <a class="link" href="https://github.com/AntonioMenelau/FatecConnect-TG" target="_blank" rel="noopener">Ver no GitHub →</a>
-        </article>
-
-        <article class="proj reveal" data-c="python infra web">
-          <div class="type">Pessoal <i>Monitoramento</i></div>
-          <h3>Stalker</h3>
-          <p>Agente em Python que coleta dados de hardware, rede e SO dos computadores e envia para um servidor Apache + PHP, com painel web protegido por JWT.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">PHP</span><span class="tag">Apache</span><span class="tag">JWT</span></div>
-          <a class="link" href="https://github.com/AntonioMenelau/Stalker" target="_blank" rel="noopener">Ver no GitHub →</a>
-        </article>
-
-        <article class="proj reveal" data-c="python infra">
-          <div class="type">Pessoal <i>Redes</i></div>
-          <h3>Connections Client</h3>
-          <p>Ferramenta para facilitar o acesso remoto aos computadores de uma mesma rede empresarial.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Redes</span><span class="tag">Acesso remoto</span></div>
-          <a class="link" href="https://github.com/AntonioMenelau/connections-client" target="_blank" rel="noopener">Ver no GitHub →</a>
-        </article>
-
-        <article class="proj reveal" data-c="python">
-          <div class="type">Pessoal <i>Desktop</i></div>
-          <h3>Tela de Login & Cadastro</h3>
-          <p>Aplicação desktop de cadastro e autenticação de usuários com interface criada no Qt Designer e persistência em SQLite.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">PyQt5</span><span class="tag">SQLite</span></div>
-          <a class="link" href="https://github.com/AntonioMenelau/ProjetoTelaLogin" target="_blank" rel="noopener">Ver no GitHub →</a>
-        </article>
-
-        <article class="proj reveal" data-c="python infra">
-          <div class="type">Pessoal <i>Suporte</i></div>
-          <h3>PopUp de Manutenção</h3>
-          <p>Notificação automática que avisa o usuário quando chega a data de refazer a manutenção preventiva do computador.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Automação</span></div>
-          <a class="link" href="https://github.com/AntonioMenelau/Projeto-PopUPManutencao" target="_blank" rel="noopener">Ver no GitHub →</a>
+        <article class="proj reveal">
+          <div>
+            <div class="kind">Projeto Beija-Flor · 2024</div>
+            <h3>Site institucional</h3>
+            <div class="role">Gestão do projeto web</div>
+            <p>Definição de escopo, precificação a partir dos custos, hospedagem, domínio e manutenção do site do projeto.</p>
+            <div class="tags"><span class="tag">hPanel</span><span class="tag">Domínio .com</span></div>
+          </div>
+          <div class="kpi"><small>Entrega</small><span class="note">Site no ar, com custos e manutenção planejados</span></div>
         </article>
       </div>
 
-      <div class="more reveal">
-        <h4>Outros repositórios e estudos</h4>
-        <div class="mini">
-          <a href="https://github.com/AntonioMenelau/JavaSpring-Portfolio" target="_blank" rel="noopener">JavaSpring-Portfolio<span>Java</span></a>
-          <a href="https://github.com/AntonioMenelau/PHPApache-Portifolio" target="_blank" rel="noopener">PHPApache-Portfolio<span>PHP</span></a>
-          <a href="https://github.com/AntonioMenelau/Curso-em-Video" target="_blank" rel="noopener">Curso em Vídeo<span>Python</span></a>
-          <a href="https://github.com/AntonioMenelau/BrainFuck-Study" target="_blank" rel="noopener">BrainFuck-Study<span>esolang</span></a>
-          <a href="https://github.com/AntonioMenelau/FreeCad-Exercicios" target="_blank" rel="noopener">FreeCad-Exercícios<span>CAD</span></a>
-          <a href="https://github.com/AntonioMenelau?tab=repositories" target="_blank" rel="noopener">Ver todos →</a>
-        </div>
+      <div class="subhead reveal">Projetos acadêmicos e pessoais · código aberto</div>
+      <div class="repos">
+        <a class="repo reveal" href="https://github.com/AntonioMenelau/TG-FATEC" target="_blank" rel="noopener"><span class="kind">TCC · FATEC</span><h4>Lite PDV</h4><p>Ponto de venda gratuito para pequenos varejistas: estoque, vendas, QR Code PIX, código de barras e relatórios.</p><span class="go">Ver no GitHub →</span></a>
+        <a class="repo reveal" href="https://github.com/AntonioMenelau/Stalker" target="_blank" rel="noopener"><span class="kind">Monitoramento</span><h4>Stalker</h4><p>Agente Python que coleta dados de hardware, rede e sistema e envia para um painel PHP/Apache protegido por JWT.</p><span class="go">Ver no GitHub →</span></a>
+        <a class="repo reveal" href="https://github.com/AntonioMenelau/FatecConnect-TG" target="_blank" rel="noopener"><span class="kind">Acadêmico</span><h4>FatecConnect</h4><p>Rede social web com autenticação, perfil, timeline, posts e comentários.</p><span class="go">Ver no GitHub →</span></a>
+        <a class="repo reveal" href="https://github.com/AntonioMenelau/connections-client" target="_blank" rel="noopener"><span class="kind">Redes</span><h4>Connections Client</h4><p>Ferramenta para facilitar o acesso remoto aos computadores de uma rede empresarial.</p><span class="go">Ver no GitHub →</span></a>
+        <a class="repo reveal" href="https://github.com/AntonioMenelau/ProjetoTelaLogin" target="_blank" rel="noopener"><span class="kind">Desktop</span><h4>Login & Cadastro</h4><p>Cadastro e autenticação de usuários com interface no Qt Designer e persistência em SQLite.</p><span class="go">Ver no GitHub →</span></a>
+        <a class="repo reveal" href="https://github.com/AntonioMenelau/Projeto-PopUPManutencao" target="_blank" rel="noopener"><span class="kind">Suporte</span><h4>PopUp de Manutenção</h4><p>Aviso automático ao usuário quando chega a data da manutenção preventiva do computador.</p><span class="go">Ver no GitHub →</span></a>
       </div>
+      <p class="others reveal">Outros estudos: <a href="https://github.com/AntonioMenelau/JavaSpring-Portfolio" target="_blank" rel="noopener">Java Spring</a> · <a href="https://github.com/AntonioMenelau/PHPApache-Portifolio" target="_blank" rel="noopener">PHP/Apache</a> · <a href="https://github.com/AntonioMenelau/Curso-em-Video" target="_blank" rel="noopener">Python</a> · <a href="https://github.com/AntonioMenelau?tab=repositories" target="_blank" rel="noopener">todos os repositórios</a></p>
     </div>
   </section>
 
   <!-- EXPERIÊNCIA -->
-  <section id="experiencia" class="alt">
+  <section id="experiencia">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="mono">03 · trajetória</span><h2>Experiência & formação</h2></div>
-      <div class="two">
-        <div class="timeline">
-          <div class="item reveal">
-            <div class="when">2022 — atual</div>
+      <div class="sec-head reveal"><span class="num mono">03 — EXPERIÊNCIA</span><h2>Trajetória profissional</h2></div>
+      <div class="xp">
+        <div class="job reveal">
+          <div class="when">2022 — atual</div>
+          <div>
             <h3>Desenvolvedor de Sistemas</h3>
-            <div class="org">Freelancer · empresas e projetos locais</div>
+            <div class="org">Nexus Sistemas · autônomo</div>
             <ul>
-              <li>Automação jurídica que reduziu a elaboração de documentos de 40–50 min para ~5 min.</li>
+              <li>Automação jurídica que reduziu a elaboração de documentos de 40–50 min para cerca de 5 min.</li>
               <li>Sistema de cadastro do Projeto Beija-Flor: de 20–25 min para 7–10 min por aluno.</li>
-              <li>Requisitos e priorização com o cliente, desenvolvimento full stack e testes (QA); sites em WordPress e PHP.</li>
+              <li>Requisitos e priorização com o cliente, desenvolvimento full stack e testes; sites em WordPress e PHP.</li>
             </ul>
           </div>
-          <div class="item reveal">
-            <div class="when">2024 — 2025</div>
+        </div>
+        <div class="job reveal">
+          <div class="when">2024 — 2025</div>
+          <div>
             <h3>Técnico de Infraestrutura de TI</h3>
             <div class="org">Prefeitura Municipal de Mococa</div>
             <ul>
@@ -382,96 +355,70 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
               <li>Suporte de TI a 44 setores, incluindo os distritos de Igaraí e São Benedito.</li>
             </ul>
           </div>
-          <div class="item reveal">
-            <div class="when">2023 — 2024</div>
+        </div>
+        <div class="job reveal">
+          <div class="when">2023 — 2024</div>
+          <div>
             <h3>Estagiário Técnico em TI</h3>
             <div class="org">Prefeitura Municipal de Mococa</div>
-            <ul><li>Suporte à infraestrutura de todos os departamentos e suporte remoto a usuários.</li></ul>
+            <ul><li>Suporte à infraestrutura dos departamentos, instalação e configuração de softwares e suporte remoto.</li></ul>
           </div>
-          <div class="item reveal">
-            <div class="when">2022 — 2023</div>
+        </div>
+        <div class="job reveal">
+          <div class="when">2022 — 2023</div>
+          <div>
             <h3>Técnico em TI</h3>
             <div class="org">MasterTech Soluções em Informática</div>
             <ul><li>Diagnóstico, manutenção de hardware e reparo eletrônico.</li></ul>
           </div>
         </div>
-        <div>
-          <div class="edu reveal"><span class="mono" style="color:var(--lime);font-size:.8rem">2022 — 2025</span><h3>Tecnologia em Análise e Desenvolvimento de Sistemas</h3><span>FATEC Mococa · Concluído</span></div>
-          <div class="edu reveal"><span class="mono" style="color:var(--lime);font-size:.8rem">2018 — 2020</span><h3>Técnico em Mecatrônica</h3><span>ETEC João Baptista de Lima Figueiredo · Mococa</span></div>
-          <div class="reveal" style="margin-top:28px">
-            <h3 style="font-family:Poppins;font-weight:600;font-size:1rem;margin-bottom:6px">Idiomas</h3>
-            <div class="lang">Português <span>Nativo</span></div>
-            <div class="lang">Espanhol <span>Intermediário (B1)</span></div>
-            <div class="lang">Inglês <span>Básico (A2) · leitura técnica</span></div>
-          </div>
+      </div>
+
+      <div class="edu-grid">
+        <div class="card reveal"><div class="when">2022 — 2025</div><h3>Tecnologia em Análise e Desenvolvimento de Sistemas</h3><span>FATEC Mococa · Concluído</span></div>
+        <div class="card reveal"><div class="when">2018 — 2020</div><h3>Técnico em Mecatrônica</h3><span>ETEC João Baptista de Lima Figueiredo · Mococa</span></div>
+        <div class="card reveal"><div class="when">Idiomas</div>
+          <div class="lang" style="margin-top:6px">Português <span>Nativo</span></div>
+          <div class="lang">Espanhol <span>Intermediário (B1)</span></div>
+          <div class="lang">Inglês <span>Básico (A2) · leitura técnica</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- HABILIDADES -->
-  <section id="habilidades">
+  <!-- COMPETÊNCIAS -->
+  <section id="competencias">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="mono">04 · habilidades</span><h2>Stack & ferramentas</h2></div>
-      <div class="skills">
-        <div class="skill reveal">
-          <h3><svg viewBox="0 0 24 24"><path d="M8 3L2 12l6 9 1.6-1.2L4.5 12l5.1-7.8zm8 0l-1.6 1.2 5.1 7.8-5.1 7.8L16 21l6-9z"/></svg>Linguagens</h3>
-          <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">HTML/CSS</span></div>
-        </div>
-        <div class="skill reveal">
-          <h3><svg viewBox="0 0 24 24"><path d="M12 2C7 2 3 3.8 3 6v12c0 2.2 4 4 9 4s9-1.8 9-4V6c0-2.2-4-4-9-4zm0 2c4.4 0 7 1.5 7 2s-2.6 2-7 2-7-1.5-7-2 2.6-2 7-2zm7 14c0 .5-2.6 2-7 2s-7-1.5-7-2v-2.3c1.6.8 4.2 1.3 7 1.3s5.4-.5 7-1.3zm0-5c0 .5-2.6 2-7 2s-7-1.5-7-2v-2.3c1.6.8 4.2 1.3 7 1.3s5.4-.5 7-1.3z"/></svg>Dados</h3>
-          <div class="tags"><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span><span class="tag">Modelagem</span></div>
-        </div>
-        <div class="skill reveal">
-          <h3><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zm2 2v8h14V6zM8 18h8v2H8z"/></svg>Frameworks & libs</h3>
-          <div class="tags"><span class="tag">Flask</span><span class="tag">PyQt5 / Qt Designer</span><span class="tag">Tkinter</span><span class="tag">python-docx</span><span class="tag">Tailwind</span><span class="tag">WordPress</span></div>
-        </div>
-        <div class="skill reveal">
-          <h3><svg viewBox="0 0 24 24"><path d="M4 4h16v6H4zm0 10h16v6H4zm3-8v2h2V6zm0 10v2h2v-2z"/></svg>Infra & DevOps</h3>
-          <div class="tags"><span class="tag">Git/GitFlow</span><span class="tag">Linux</span><span class="tag">Windows</span><span class="tag">Redes</span><span class="tag">Apache</span><span class="tag">Tomcat</span></div>
-        </div>
-        <div class="skill reveal">
-          <h3><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>Em evolução</h3>
-          <div class="tags"><span class="tag">C# / .NET</span><span class="tag">React</span><span class="tag">N8N</span><span class="tag">IA aplicada</span></div>
-        </div>
+      <div class="sec-head reveal"><span class="num mono">04 — COMPETÊNCIAS</span><h2>Stack e ferramentas</h2></div>
+      <div class="skills reveal">
+        <div class="skill"><h3>Linguagens</h3><ul><li>Python</li><li>SQL</li><li>PHP</li><li>JavaScript</li><li>Java</li><li>HTML / CSS</li></ul></div>
+        <div class="skill"><h3>Frameworks</h3><ul><li>Flask</li><li>PyQt5 · Qt Designer</li><li>Tkinter</li><li>python-docx</li><li>Tailwind CSS</li><li>WordPress</li></ul></div>
+        <div class="skill"><h3>Dados</h3><ul><li>SQLite</li><li>MySQL</li><li>PostgreSQL</li><li>Modelagem relacional</li></ul></div>
+        <div class="skill"><h3>Infra</h3><ul><li>Git · GitFlow</li><li>Linux · Windows</li><li>Redes</li><li>Apache</li></ul></div>
+        <div class="skill learn"><h3>Estudando</h3><ul><li>C# / .NET</li><li>React</li><li>n8n</li><li>IA aplicada</li></ul></div>
       </div>
     </div>
   </section>
 
   <!-- CONTATO -->
-  <section id="contato" class="alt contact">
-    <div class="wrap reveal">
-      <span class="mono" style="color:var(--lime);font-size:.85rem">05 · contato</span>
-      <h2>Vamos conversar?</h2>
-      <p>Estou aberto a vagas de desenvolvimento e análise de sistemas, com preferência por Ribeirão Preto/SP, e a novos projetos freelance.</p>
-      <div class="cta">
-        <a class="btn primary" href="mailto:tonimenelau@gmail.com">tonimenelau@gmail.com</a>
-        <a class="btn ghost" href="https://wa.me/5519994197105" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-      <div class="socials">
-        <a href="https://github.com/AntonioMenelau" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
-        <a href="https://www.linkedin.com/in/antonio-menelau-8aa9a8234" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
-        <a href="https://linktr.ee/antoniomenelaus" target="_blank" rel="noopener" aria-label="Linktree"><svg viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.2 4.2l-1.8 1.8-1.4-1.4 1.8-1.8a1 1 0 1 0-1.4-1.4L12 13.4a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.2-4.2l1.8-1.8 1.4 1.4-1.8 1.8a1 1 0 1 0 1.4 1.4L12 10.6a1 1 0 0 1 1.4 0z"/></svg></a>
+  <section id="contato" class="contact">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num mono">05 — CONTATO</span><div><h2>Vamos conversar</h2><p>Aberto a vagas de desenvolvimento e análise de sistemas, com preferência por Ribeirão Preto/SP, e a novos projetos.</p></div></div>
+      <div class="clist reveal">
+        <a href="mailto:tonimenelau@gmail.com"><small>E-mail</small><span>tonimenelau@gmail.com</span></a>
+        <a href="https://wa.me/5519994197105" target="_blank" rel="noopener"><small>WhatsApp</small><span>(19) 99419-7105</span></a>
+        <a href="https://www.linkedin.com/in/antonio-menelau-8aa9a8234" target="_blank" rel="noopener"><small>LinkedIn</small><span>antonio-menelau</span></a>
+        <a href="https://github.com/AntonioMenelau" target="_blank" rel="noopener"><small>GitHub</small><span>AntonioMenelau</span></a>
       </div>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap">© <span id="y"></span> Antonio Menelau · Mococa/SP · Feito com HTML, CSS e JS</div></footer>
+<footer><div class="wrap"><span>© <span id="y"></span> Antonio Menelau</span><span>Mococa/SP</span></div></footer>
 
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
-// filtro de projetos
-document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.filters button').forEach(x => x.classList.remove('on'));
-  b.classList.add('on');
-  const f = b.dataset.f;
-  document.querySelectorAll('.proj').forEach(p => {
-    p.style.display = (f === 'all' || p.dataset.c.split(' ').includes(f)) ? '' : 'none';
-  });
-}));
-// animação ao rolar
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
